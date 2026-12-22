@@ -129,6 +129,22 @@ export const knowledgeGroups: MainKnowledge[] = [
                 inverted: true
             },
             {
+                name: "Rust",
+                icon: "/logos/rust.svg",
+                link: "https://www.rust-lang.org/",
+                inverted: true
+            },
+            {
+                name: "Java",
+                icon: "/logos/java.svg",
+                link: "https://www.java.com/"
+            },
+            {
+                name: "PHP",
+                icon: "/logos/php.svg",
+                link: "https://www.php.net/"
+            },
+            {
                 name: "MongoDB",
                 icon: "/logos/mongodb.svg",
                 link: "https://www.mongodb.com/"

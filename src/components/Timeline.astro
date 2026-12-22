@@ -20,7 +20,7 @@ const timelineEntries: TimelineEntry[] = [
         title: "University",
         date: "2015",
         description:
-            "I started studying Computer Science at UNICAN (University of Cantabria)."
+            "I studied Computer Science at UNICAN (University of Cantabria) until 2019."
     },
     {
         title: "First job",
@@ -70,7 +70,12 @@ const timelineEntries: TimelineEntry[] = [
                     <span class="timeline-arrow" aria-hidden="true" />
                     <h3 class="timeline-heading">{entry.title}</h3>
                     <p class="timeline-description">{entry.description}</p>
-                    <time class="timeline-date" datetime={/^\d{4}$/.test(entry.date) ? entry.date : undefined}>
+                    <time
+                        class="timeline-date"
+                        datetime={
+                            /^\d{4}$/.test(entry.date) ? entry.date : undefined
+                        }
+                    >
                         {entry.date}
                     </time>
                 </div>
