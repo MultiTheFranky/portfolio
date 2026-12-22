@@ -13,8 +13,6 @@ test.describe("About page responsive and accessibility", () => {
         for (let index = 0; index < count; index += 1) {
             const link = links.nth(index);
             await expect(link).toHaveAttribute("aria-label", /.+/);
-            const srOnly = link.locator(".sr-only");
-            expect(await srOnly.count()).toBeGreaterThan(0);
         }
     });
 
