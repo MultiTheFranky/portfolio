@@ -131,15 +131,13 @@ const personSchema = {
         />
 
         <script is:inline set:html={themeScript} />
-        {
-            !noindex && (
-                <script
-                    is:inline
-                    type="application/ld+json"
-                    set:html={JSON.stringify(personSchema)}
-                />
-            )
-        }
+        {!noindex && (
+            <script
+                is:inline
+                type="application/ld+json"
+                set:html={JSON.stringify(personSchema)}
+            />
+        )}
         <link
             rel="apple-touch-icon"
             sizes="180x180"

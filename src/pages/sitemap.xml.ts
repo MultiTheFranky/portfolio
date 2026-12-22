@@ -3,10 +3,7 @@ import { SITE } from "../data/site";
 
 export const prerender = true;
 
-const routes = [
-    { path: "/" },
-    { path: "/about/" }
-];
+const routes = [{ path: "/" }, { path: "/about/" }];
 
 export const GET: APIRoute = ({ site }) => {
     const base = site ?? new URL(SITE.url);
