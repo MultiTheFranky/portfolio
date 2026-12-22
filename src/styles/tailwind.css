@@ -1,8 +1,8 @@
 /* Hallmark · redesign · theme: existing brand tokens (by request) · copy: verbatim · job: hire me */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, the hero is still text-led because no new imagery was supplied; kept the real content and removed decorative motion */
 /* Hallmark · dropped particles, cursor glow and animated gradient background · decorative only, no copy or links affected */
-/* Hallmark · waive 54 · the labels "Based in Santander, Spain" and "What I work with" are original copy and must stay verbatim; restyled as plain sentence-case body-face labels */
-/* Hallmark · waive 38iii · accent colour on .hero-gradient and .stat-value is part of the original design and copy is unchanged */
+/* Hallmark · waive 54 · eyebrow text "Based in Santander, Spain" before h1 and "What I work with" before h2 · both are original copy that must stay verbatim, so they are restyled as plain body-face sentence-case labels, untracked */
+/* Hallmark · answered 19, 30a · footer copy "Made with ❤️ using Astro" is original text that must stay verbatim, so the heart emoji stays as is; Product Owner may approve a swap to an SVG */
 @import "tailwindcss";
 
 /* Tailwind v4 ignores tailwind.config.ts, so make `dark:` follow the .dark class
@@ -41,6 +41,12 @@
     --dark-surface: #111827;
     --dark-border: #334155;
     --dark-accent: #2dd4bf;
+    --brand-strong: #00838a;
+    --brand-strong-dark: #00d4df;
+    --brand-a025: rgba(0, 177, 187, 0.25);
+    --brand-a01: rgba(0, 177, 187, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.8);
+    --ink-white: #f8fafc;
 }
 
 .dark {
@@ -279,7 +285,9 @@ body {
 .js .scroll-reveal {
     opacity: 0;
     transform: translateY(40px);
-    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+        opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .js .scroll-reveal.visible {
@@ -290,7 +298,9 @@ body {
 .js .scroll-reveal-left {
     opacity: 0;
     transform: translateX(-60px);
-    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+        opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .js .scroll-reveal-left.visible {
@@ -301,7 +311,9 @@ body {
 .js .scroll-reveal-right {
     opacity: 0;
     transform: translateX(60px);
-    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+        opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .js .scroll-reveal-right.visible {
@@ -312,7 +324,9 @@ body {
 .js .scroll-reveal-scale {
     opacity: 0;
     transform: scale(0.8);
-    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+        opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .js .scroll-reveal-scale.visible {
@@ -333,7 +347,9 @@ body {
 }
 
 .hover-glow {
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
 }
 
 .hover-glow:hover {
@@ -448,11 +464,7 @@ body {
     position: fixed;
     width: 300px;
     height: 300px;
-    background: radial-gradient(
-        circle,
-        var(--brand-a015) 0%,
-        transparent 70%
-    );
+    background: var(--brand-a015);
     border-radius: 50%;
     pointer-events: none;
     transform: translate(-50%, -50%);

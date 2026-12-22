@@ -19,7 +19,7 @@ const isCurrent = (href: string) => href === currentPath;
         padding: 1rem;
         width: 800px;
         max-width: calc(100% - 2rem);
-        color: white;
+        color: var(--ink-white);
         font-size: 20px;
         line-height: 1.6;
     }
@@ -30,21 +30,11 @@ const isCurrent = (href: string) => href === currentPath;
         line-height: 1;
         text-align: center;
         margin-bottom: 1em;
-        color: grey;
+        color: var(--fg-muted);
     }
 
     .text-gradient {
-        background: linear-gradient(270deg, #00b1bb, #38bdf8, #6366f1, #00b1bb);
-        background-size: 600% 600%;
-
-        -webkit-animation: Title 30s ease infinite;
-        -moz-animation: Title 30s ease infinite;
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        animation: Title 30s ease infinite;
-        background-size: 400%;
-        background-position: 0%;
+        color: var(--accent);
     }
 
     @-webkit-keyframes Title {
@@ -82,8 +72,8 @@ const isCurrent = (href: string) => href === currentPath;
     }
 
     .contact-pill {
-        background: linear-gradient(135deg, #00838a, #0d0950);
-        box-shadow: 0 8px 20px rgba(0, 177, 187, 0.25);
+        background: var(--brand-strong);
+        box-shadow: 0 8px 20px var(--brand-a025);
         transition:
             transform 0.2s ease,
             box-shadow 0.2s ease;
@@ -91,7 +81,7 @@ const isCurrent = (href: string) => href === currentPath;
 
     .contact-pill:hover {
         transform: translateY(-2px);
-        box-shadow: 0 12px 28px rgba(0, 177, 187, 0.4);
+        box-shadow: 0 12px 28px var(--brand-a04);
     }
 
     /* Header entrance animation */
@@ -125,23 +115,23 @@ const isCurrent = (href: string) => href === currentPath;
         position: absolute;
         bottom: -5px;
         left: 50%;
-        width: 0;
+        width: 80%;
         height: 3px;
-        background: linear-gradient(90deg, #00b1bb, #0d0950);
-        transition: all 0.4s ease;
-        transform: translateX(-50%);
+        background: var(--brand);
+        transition: transform 0.4s ease;
+        transform: translateX(-50%) scaleX(0);
         border-radius: 2px;
     }
 
     .logo-container:hover::after {
-        width: 80%;
+        transform: translateX(-50%) scaleX(1);
     }
 
     /* Navigation link animations */
     .nav-link {
         position: relative;
         overflow: hidden;
-        transition: all 0.3s ease;
+        transition: color 0.3s ease;
     }
 
     .nav-link::before {
@@ -151,7 +141,7 @@ const isCurrent = (href: string) => href === currentPath;
         left: 0;
         width: 100%;
         height: 2px;
-        background: linear-gradient(90deg, #00b1bb, #0d0950);
+        background: var(--brand);
         transform: translateX(-100%);
         transition: transform 0.3s ease;
     }
@@ -161,11 +151,11 @@ const isCurrent = (href: string) => href === currentPath;
     }
 
     .nav-link:hover {
-        color: #00838a !important;
+        color: var(--brand-strong) !important;
     }
 
     :global(.dark) .nav-link:hover {
-        color: #00d4df !important;
+        color: var(--brand-strong-dark) !important;
     }
 
     /* Floating animation for nav items */
@@ -199,12 +189,13 @@ const isCurrent = (href: string) => href === currentPath;
 
     /* Mobile menu button animation */
     .menu-btn {
-        transition: all 0.3s ease;
+        transition:
+            transform 0.3s ease,
+            color 0.3s ease;
     }
 
     .menu-btn:hover {
-        transform: scale(1.1);
-        color: #00b1bb;
+        color: var(--brand);
     }
 
     .menu-btn:active {
@@ -213,16 +204,16 @@ const isCurrent = (href: string) => href === currentPath;
 
     /* Glass effect for header background */
     .header-glass {
-        background: rgba(255, 255, 255, 0.8);
+        background: var(--glass-light);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
-        border-bottom: 1px solid rgba(0, 177, 187, 0.1);
-        transition: all 0.3s ease;
+        border-bottom: 1px solid var(--brand-a01);
+        transition: background-color 0.3s ease;
     }
 
     :global(.dark) .header-glass {
-        background: rgba(13, 9, 80, 0.8);
-        border-bottom: 1px solid rgba(0, 177, 187, 0.2);
+        background: var(--deep-a08);
+        border-bottom: 1px solid var(--brand-a02);
     }
 </style>
 
