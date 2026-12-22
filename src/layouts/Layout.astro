@@ -150,28 +150,10 @@ const personSchema = {
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="generator" content={Astro.generator} />
     </head>
-    <body class="h-full overflow-x-hidden">
+    <body class="h-full">
         <a href="#main-content" class="skip-link">
             Skip to content
         </a>
-
-        <!-- Animated Background -->
-        <div class="animated-bg" aria-hidden="true"></div>
-
-        <!-- Floating Particles -->
-        <div class="particles-container" aria-hidden="true">
-            <div class="particle p1"></div>
-            <div class="particle p2"></div>
-            <div class="particle p3"></div>
-            <div class="particle p4"></div>
-            <div class="particle p5"></div>
-            <div class="particle p6"></div>
-            <div class="particle p7"></div>
-            <div class="particle p8"></div>
-        </div>
-
-        <!-- Cursor Glow Effect -->
-        <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
 
         <Header />
         <main id="main-content" tabindex="-1">
@@ -180,186 +162,6 @@ const personSchema = {
         <Footer />
 
         <style>
-            /* Animated gradient background */
-            .animated-bg {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                z-index: -2;
-                background: linear-gradient(
-                    135deg,
-                    #f8fafc 0%,
-                    #e2e8f0 25%,
-                    #f1f5f9 50%,
-                    #e2e8f0 75%,
-                    #f8fafc 100%
-                );
-                background-size: 400% 400%;
-                animation: gradient-shift 15s ease infinite;
-            }
-
-            :global(.dark) .animated-bg {
-                background: linear-gradient(
-                    135deg,
-                    #0d0950 0%,
-                    #1a1a4e 25%,
-                    #0f172a 50%,
-                    #1e1b4b 75%,
-                    #0d0950 100%
-                );
-                background-size: 400% 400%;
-            }
-
-            @keyframes gradient-shift {
-                0% {
-                    background-position: 0% 50%;
-                }
-                50% {
-                    background-position: 100% 50%;
-                }
-                100% {
-                    background-position: 0% 50%;
-                }
-            }
-
-            /* Floating particles */
-            .particles-container {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                pointer-events: none;
-                z-index: -1;
-                overflow: hidden;
-            }
-
-            .particle {
-                position: absolute;
-                border-radius: 50%;
-                opacity: 0.6;
-            }
-
-            .p1 {
-                width: 6px;
-                height: 6px;
-                background: rgba(0, 177, 187, 0.5);
-                top: 20%;
-                left: 10%;
-                animation: float-particle 8s ease-in-out infinite;
-            }
-
-            .p2 {
-                width: 8px;
-                height: 8px;
-                background: rgba(13, 9, 80, 0.4);
-                top: 60%;
-                left: 20%;
-                animation: float-particle 10s ease-in-out infinite 1s;
-            }
-
-            .p3 {
-                width: 4px;
-                height: 4px;
-                background: rgba(0, 177, 187, 0.6);
-                top: 40%;
-                left: 80%;
-                animation: float-particle 7s ease-in-out infinite 2s;
-            }
-
-            .p4 {
-                width: 10px;
-                height: 10px;
-                background: rgba(13, 9, 80, 0.3);
-                top: 80%;
-                left: 70%;
-                animation: float-particle 12s ease-in-out infinite 0.5s;
-            }
-
-            .p5 {
-                width: 5px;
-                height: 5px;
-                background: rgba(0, 177, 187, 0.4);
-                top: 10%;
-                left: 50%;
-                animation: float-particle 9s ease-in-out infinite 3s;
-            }
-
-            .p6 {
-                width: 7px;
-                height: 7px;
-                background: rgba(13, 9, 80, 0.5);
-                top: 70%;
-                left: 40%;
-                animation: float-particle 11s ease-in-out infinite 1.5s;
-            }
-
-            .p7 {
-                width: 3px;
-                height: 3px;
-                background: rgba(0, 177, 187, 0.7);
-                top: 30%;
-                left: 90%;
-                animation: float-particle 6s ease-in-out infinite 2.5s;
-            }
-
-            .p8 {
-                width: 9px;
-                height: 9px;
-                background: rgba(13, 9, 80, 0.35);
-                top: 50%;
-                left: 5%;
-                animation: float-particle 13s ease-in-out infinite 4s;
-            }
-
-            @keyframes float-particle {
-                0%,
-                100% {
-                    transform: translate(0, 0) rotate(0deg);
-                    opacity: 0.4;
-                }
-                25% {
-                    transform: translate(20px, -30px) rotate(90deg);
-                    opacity: 0.7;
-                }
-                50% {
-                    transform: translate(-10px, -60px) rotate(180deg);
-                    opacity: 0.5;
-                }
-                75% {
-                    transform: translate(30px, -30px) rotate(270deg);
-                    opacity: 0.8;
-                }
-            }
-
-            /* Cursor glow effect */
-            .cursor-glow {
-                position: fixed;
-                width: 400px;
-                height: 400px;
-                background: radial-gradient(
-                    circle,
-                    rgba(0, 177, 187, 0.08) 0%,
-                    transparent 70%
-                );
-                border-radius: 50%;
-                pointer-events: none;
-                transform: translate(-50%, -50%);
-                z-index: -1;
-                opacity: 0;
-                transition: opacity 0.3s ease;
-            }
-
-            :global(.dark) .cursor-glow {
-                background: radial-gradient(
-                    circle,
-                    rgba(0, 177, 187, 0.15) 0%,
-                    transparent 70%
-                );
-            }
-
             /* Page transition animations */
             :global([data-astro-transition-scope]) {
                 animation: page-fade-in 0.5s ease-out;
@@ -378,47 +180,6 @@ const personSchema = {
         </style>
 
         <script>
-            // Cursor glow effect (mouse users only, paused while idle)
-            const initCursorGlow = () => {
-                const cursorGlow = document.getElementById("cursor-glow");
-                if (!cursorGlow) return;
-                if (
-                    !window.matchMedia("(pointer: fine)").matches ||
-                    window.matchMedia("(prefers-reduced-motion: reduce)")
-                        .matches
-                ) {
-                    return;
-                }
-
-                let mouseX = 0;
-                let mouseY = 0;
-                let currentX = 0;
-                let currentY = 0;
-                let frame = 0;
-
-                const animate = () => {
-                    currentX += (mouseX - currentX) * 0.1;
-                    currentY += (mouseY - currentY) * 0.1;
-                    cursorGlow.style.left = `${currentX}px`;
-                    cursorGlow.style.top = `${currentY}px`;
-                    const settled =
-                        Math.abs(mouseX - currentX) < 0.5 &&
-                        Math.abs(mouseY - currentY) < 0.5;
-                    frame = settled ? 0 : requestAnimationFrame(animate);
-                };
-
-                document.addEventListener("mousemove", (e) => {
-                    mouseX = e.clientX;
-                    mouseY = e.clientY;
-                    cursorGlow.style.opacity = "1";
-                    if (!frame) frame = requestAnimationFrame(animate);
-                });
-
-                document.addEventListener("mouseleave", () => {
-                    cursorGlow.style.opacity = "0";
-                });
-            };
-
             // Scroll reveal animation
             const initScrollReveal = () => {
                 const prefersReduced = window.matchMedia(
@@ -450,7 +211,6 @@ const personSchema = {
             };
 
             // Runs on initial navigation
-            initCursorGlow();
             initScrollReveal();
 
             // Runs on view transitions navigation
