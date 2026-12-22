@@ -70,7 +70,7 @@ const timelineEntries: TimelineEntry[] = [
                     <span class="timeline-arrow" aria-hidden="true" />
                     <h3 class="timeline-heading">{entry.title}</h3>
                     <p class="timeline-description">{entry.description}</p>
-                    <time class="timeline-date" datetime={entry.date}>
+                    <time class="timeline-date" datetime={/^\d{4}$/.test(entry.date) ? entry.date : undefined}>
                         {entry.date}
                     </time>
                 </div>
