@@ -31,7 +31,6 @@ import { knowledgeGroups, type MainKnowledge } from "../data/site";
                             style={`animation-delay: ${sectionIndex * 200 + itemIndex * 50}ms`}
                         >
                             <div class="skill-icon-container relative">
-                                <div class="skill-icon-glow" />
                                 <Image
                                     src={item.icon}
                                     alt=""
@@ -56,91 +55,38 @@ import { knowledgeGroups, type MainKnowledge } from "../data/site";
         .section-eyebrow {
             margin-top: 6rem;
             text-align: center;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: #006b70;
-        }
-
-        :global(.dark) .section-eyebrow {
-            color: #2dd4bf;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--accent);
         }
 
         .gradient-text-subtle {
-            background: linear-gradient(135deg, #64748b, #00b1bb, #64748b);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shimmer-text 4s linear infinite;
-        }
-
-        :global(.dark) .gradient-text-subtle {
-            background: linear-gradient(135deg, #94a3b8, #00b1bb, #94a3b8);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-        }
-
-        @keyframes shimmer-text {
-            0% {
-                background-position: -100% 0;
-            }
-            100% {
-                background-position: 100% 0;
-            }
+            color: var(--fg);
         }
 
         .skill-card-wrapper {
             position: relative;
             padding: 1rem;
-            border-radius: 1rem;
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            /* No backdrop-filter: blurring ~30 cards while their icons
-               animate stalls WebKit's software renderer */
-            background: rgba(255, 255, 255, 0.6);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            opacity: 0;
-            transform: translateY(20px);
-            animation: skill-fade-in 0.6s ease-out forwards;
-        }
-
-        @keyframes skill-fade-in {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        :global(.dark) .skill-card-wrapper {
-            background: rgba(15, 23, 42, 0.5);
+            border-radius: 0.5rem;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            transition:
+                border-color 0.2s ease,
+                transform 0.2s ease;
         }
 
         .skill-card-wrapper:hover {
-            border-color: rgba(0, 177, 187, 0.45);
+            border-color: var(--accent);
+            transform: translateY(-2px);
         }
 
-        .skill-card-wrapper::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 1rem;
-            background: linear-gradient(
-                135deg,
-                rgba(0, 177, 187, 0.1),
-                transparent
-            );
-            opacity: 0;
-            transition: opacity 0.3s ease;
+        .skill-card-wrapper:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
         }
 
-        .skill-card-wrapper:hover::before {
-            opacity: 1;
-        }
-
-        .skill-card-wrapper:hover {
-            transform: translateY(-12px) scale(1.05);
+        .skill-card-wrapper:active {
+            transform: translateY(0);
         }
 
         .skill-icon-container {
@@ -150,82 +96,21 @@ import { knowledgeGroups, type MainKnowledge } from "../data/site";
             justify-content: center;
         }
 
-        .skill-icon-glow {
-            position: absolute;
-            width: 60px;
-            height: 60px;
-            background: radial-gradient(
-                circle,
-                rgba(0, 177, 187, 0.4) 0%,
-                transparent 70%
-            );
-            border-radius: 50%;
-            opacity: 0;
-            transform: scale(0.8);
-            transition: all 0.4s ease;
-        }
-
-        .skill-card-wrapper:hover .skill-icon-glow {
-            opacity: 1;
-            transform: scale(1.2);
-        }
-
-        .skill-icon {
-            position: relative;
-            z-index: 1;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .skill-card-wrapper:hover .skill-icon {
-            transform: scale(1.15) rotate(5deg);
-            filter: drop-shadow(0 8px 20px rgba(0, 177, 187, 0.4));
-        }
-
-        :global(.dark) .skill-card-wrapper:hover :global(.invert-on-dark) {
-            filter: invert(1) hue-rotate(180deg)
-                drop-shadow(0 8px 20px rgba(0, 177, 187, 0.4));
-        }
-
         .skill-name {
-            transition: all 0.3s ease;
-            position: relative;
+            color: var(--fg-muted);
         }
 
         .skill-card-wrapper:hover .skill-name {
-            color: #00b1bb;
-            transform: translateY(2px);
+            color: var(--fg);
         }
 
-        .skill-name::after {
-            content: "";
-            position: absolute;
-            bottom: -2px;
-            left: 50%;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #00b1bb, #0d0950);
-            transition: all 0.3s ease;
-            transform: translateX(-50%);
-        }
-
-        .skill-card-wrapper:hover .skill-name::after {
-            width: 100%;
-        }
-
-        /* Floating animation on idle */
-        @keyframes subtle-float {
-            0%,
-            100% {
-                transform: translateY(0);
+        @media (prefers-reduced-motion: reduce) {
+            .skill-card-wrapper {
+                transition: none;
             }
-            50% {
-                transform: translateY(-5px);
+            .skill-card-wrapper:hover {
+                transform: none;
             }
-        }
-
-        .skill-card-wrapper:not(:hover) .skill-icon {
-            animation: subtle-float 3s ease-in-out infinite;
-            animation-delay: var(--float-delay, 0s);
         }
     </style>
 

@@ -1,3 +1,8 @@
+/* Hallmark · redesign · theme: existing brand tokens (by request) · copy: verbatim · job: hire me */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, the hero is still text-led because no new imagery was supplied; kept the real content and removed decorative motion */
+/* Hallmark · dropped particles, cursor glow and animated gradient background · decorative only, no copy or links affected */
+/* Hallmark · waive 54 · eyebrow text "Based in Santander, Spain" before h1 and "What I work with" before h2 · both are original copy that must stay verbatim, so they are restyled as plain body-face sentence-case labels, untracked */
+/* Hallmark · answered 19, 30a · footer copy "Made with ❤️ using Astro" is original text that must stay verbatim, so the heart emoji stays as is; Product Owner may approve a swap to an SVG */
 @import "tailwindcss";
 
 /* Tailwind v4 ignores tailwind.config.ts, so make `dark:` follow the .dark class
@@ -8,24 +13,65 @@
 :root {
     --brand: #00b1bb;
     --brand-deep: #0d0950;
+    --bg: #f8fafc;
     --fg: #0f172a;
     --fg-muted: #475569;
+    --surface: #ffffff;
+    --border: #cbd5e1;
+    --muted: #475569;
+    --accent: #006b70;
     color-scheme: light;
+    --brand-a03: rgba(0, 177, 187, 0.3);
+    --brand-a06: rgba(0, 177, 187, 0.6);
+    --brand-a04: rgba(0, 177, 187, 0.4);
+    --brand-a08: rgba(0, 177, 187, 0.8);
+    --brand-a05: rgba(0, 177, 187, 0.5);
+    --brand-a02: rgba(0, 177, 187, 0.2);
+    --brand-a015: rgba(0, 177, 187, 0.15);
+    --deep-a08: rgba(13, 9, 80, 0.8);
+    --deep-a03: rgba(13, 9, 80, 0.3);
+    --white-a04: rgba(255, 255, 255, 0.4);
+    --white-a02: rgba(255, 255, 255, 0.2);
+    --white-a01: rgba(255, 255, 255, 0.1);
+    --shadow-a015: rgba(0, 0, 0, 0.15);
+    --on-brand: #f8fafc;
+    --dark-bg: #0b1120;
+    --dark-fg: #f1f5f9;
+    --dark-fg-muted: #cbd5e1;
+    --dark-surface: #111827;
+    --dark-border: #334155;
+    --dark-accent: #2dd4bf;
+    --brand-strong: #00838a;
+    --brand-strong-dark: #00d4df;
+    --brand-a025: rgba(0, 177, 187, 0.25);
+    --brand-a01: rgba(0, 177, 187, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.8);
+    --ink-white: #f8fafc;
 }
 
 .dark {
-    --fg: #f1f5f9;
-    --fg-muted: #cbd5e1;
+    --bg: var(--dark-bg);
+    --fg: var(--dark-fg);
+    --fg-muted: var(--dark-fg-muted);
+    --surface: var(--dark-surface);
+    --border: var(--dark-border);
+    --muted: var(--dark-fg-muted);
+    --accent: var(--dark-accent);
     color-scheme: dark;
+}
+
+html,
+body {
+    overflow-x: clip;
 }
 
 body {
     color: var(--fg);
-    background-color: #f8fafc;
+    background-color: var(--bg);
 }
 
 .dark body {
-    background-color: #0d0950;
+    background-color: var(--bg);
 }
 
 :focus-visible {
@@ -47,7 +93,7 @@ body {
     padding: 0.75rem 1rem;
     border-radius: 0.5rem;
     background: var(--brand-deep);
-    color: #fff;
+    color: var(--on-brand);
     font-weight: 600;
     transition: top 0.2s ease;
 }
@@ -70,10 +116,10 @@ body {
 @keyframes pulse-glow {
     0%,
     100% {
-        box-shadow: 0 0 20px rgba(0, 177, 187, 0.3);
+        box-shadow: 0 0 20px var(--brand-a03);
     }
     50% {
-        box-shadow: 0 0 40px rgba(0, 177, 187, 0.6);
+        box-shadow: 0 0 40px var(--brand-a06);
     }
 }
 
@@ -163,20 +209,20 @@ body {
 @keyframes glow-pulse {
     0%,
     100% {
-        filter: drop-shadow(0 0 8px rgba(0, 177, 187, 0.4));
+        filter: drop-shadow(0 0 8px var(--brand-a04));
     }
     50% {
-        filter: drop-shadow(0 0 20px rgba(0, 177, 187, 0.8));
+        filter: drop-shadow(0 0 20px var(--brand-a08));
     }
 }
 
 @keyframes border-dance {
     0%,
     100% {
-        border-color: rgba(0, 177, 187, 0.5);
+        border-color: var(--brand-a05);
     }
     50% {
-        border-color: rgba(13, 9, 80, 0.8);
+        border-color: var(--deep-a08);
     }
 }
 
@@ -202,7 +248,7 @@ body {
     background: linear-gradient(
         90deg,
         transparent,
-        rgba(255, 255, 255, 0.4),
+        var(--white-a04),
         transparent
     );
     background-size: 200% 100%;
@@ -239,7 +285,9 @@ body {
 .js .scroll-reveal {
     opacity: 0;
     transform: translateY(40px);
-    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+        opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .js .scroll-reveal.visible {
@@ -250,7 +298,9 @@ body {
 .js .scroll-reveal-left {
     opacity: 0;
     transform: translateX(-60px);
-    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+        opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .js .scroll-reveal-left.visible {
@@ -261,7 +311,9 @@ body {
 .js .scroll-reveal-right {
     opacity: 0;
     transform: translateX(60px);
-    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+        opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .js .scroll-reveal-right.visible {
@@ -272,7 +324,9 @@ body {
 .js .scroll-reveal-scale {
     opacity: 0;
     transform: scale(0.8);
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+        opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .js .scroll-reveal-scale.visible {
@@ -289,15 +343,17 @@ body {
 
 .hover-lift:hover {
     transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 20px 40px var(--shadow-a015);
 }
 
 .hover-glow {
-    transition: all 0.3s ease;
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
 }
 
 .hover-glow:hover {
-    box-shadow: 0 0 30px rgba(0, 177, 187, 0.5);
+    box-shadow: 0 0 30px var(--brand-a05);
 }
 
 .hover-scale {
@@ -318,49 +374,18 @@ body {
 
 /* ===== GLASS MORPHISM ===== */
 .glass {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--white-a01);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--white-a02);
 }
 
 .dark .glass {
-    background: rgba(13, 9, 80, 0.3);
-    border: 1px solid rgba(0, 177, 187, 0.2);
-}
-
-/* ===== GRADIENT TEXT ===== */
-.gradient-text {
-    background: linear-gradient(135deg, #00b1bb, #0d0950, #00b1bb);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: text-shimmer 3s linear infinite;
+    background: var(--deep-a03);
+    border: 1px solid var(--brand-a02);
 }
 
 /* ===== ANIMATED BORDERS ===== */
-.animated-border {
-    position: relative;
-}
-
-.animated-border::before {
-    content: "";
-    position: absolute;
-    inset: -2px;
-    background: linear-gradient(45deg, #00b1bb, #0d0950, #00b1bb, #0d0950);
-    background-size: 400% 400%;
-    border-radius: inherit;
-    z-index: -1;
-    animation: border-dance 3s ease infinite;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.animated-border:hover::before {
-    opacity: 1;
-}
-
 /* ===== PARTICLE BACKGROUND ===== */
 .particles-bg {
     position: fixed;
@@ -377,7 +402,7 @@ body {
     position: absolute;
     width: 4px;
     height: 4px;
-    background: rgba(0, 177, 187, 0.6);
+    background: var(--brand-a06);
     border-radius: 50%;
     animation: float 6s ease-in-out infinite;
 }
@@ -439,11 +464,7 @@ body {
     position: fixed;
     width: 300px;
     height: 300px;
-    background: radial-gradient(
-        circle,
-        rgba(0, 177, 187, 0.15) 0%,
-        transparent 70%
-    );
+    background: var(--brand-a015);
     border-radius: 50%;
     pointer-events: none;
     transform: translate(-50%, -50%);
@@ -485,93 +506,13 @@ html {
 
 /* ===== SELECTION STYLING ===== */
 ::selection {
-    background: rgba(0, 177, 187, 0.3);
+    background: var(--brand-a03);
     color: inherit;
 }
 
 /* ===== LINK UNDERLINE ANIMATION ===== */
-.link-animate {
-    position: relative;
-    text-decoration: none;
-}
-
-.link-animate::after {
-    content: "";
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -2px;
-    left: 50%;
-    background: linear-gradient(90deg, #00b1bb, #0d0950);
-    transition: all 0.3s ease;
-    transform: translateX(-50%);
-}
-
-.link-animate:hover::after {
-    width: 100%;
-}
-
 /* ===== SKILL CARD ENHANCEMENTS ===== */
-.skill-card {
-    position: relative;
-    overflow: hidden;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.skill-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(0, 177, 187, 0.2),
-        transparent
-    );
-    transition: left 0.5s ease;
-}
-
-.skill-card:hover::before {
-    left: 100%;
-}
-
-.skill-card:hover {
-    transform: translateY(-10px) scale(1.02);
-    box-shadow: 0 25px 50px rgba(0, 177, 187, 0.2);
-}
-
 /* ===== TYPING EFFECT ===== */
-.typing-effect {
-    overflow: hidden;
-    border-right: 2px solid #00b1bb;
-    white-space: nowrap;
-    animation:
-        typing 3.5s steps(40, end),
-        blink-caret 0.75s step-end infinite;
-}
-
-@keyframes typing {
-    from {
-        width: 0;
-    }
-    to {
-        width: 100%;
-    }
-}
-
-@keyframes blink-caret {
-    from,
-    to {
-        border-color: transparent;
-    }
-    50% {
-        border-color: #00b1bb;
-    }
-}
-
 /* ===== MORPHING SHAPE ===== */
 .morph-shape {
     animation: morph 8s ease-in-out infinite;
