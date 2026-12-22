@@ -6,7 +6,7 @@ export const SITE = {
     email: "me@multithefranky.com",
     locale: "en_US",
     description:
-        "Francisco “Franky” Álamo García — Software Developer Consultant from Santander, Spain. Full-stack developer working with React, Astro, Node.js and the cloud at Incentro.",
+        "Francisco “Franky” Álamo García — Software Developer Consultant from Santander, Spain. Full-stack work with React, Astro, Node.js and cloud at Incentro.",
     twitter: "@multithefranky"
 };
 

@@ -37,7 +37,9 @@ test.describe("SEO", () => {
         const ogImage = await page
             .locator('meta[property="og:image"]')
             .getAttribute("content");
-        const response = await request.get(new URL(ogImage!).pathname);
+        // Keep the query string: the dev server serves images from /_image?href=...
+        const { pathname, search } = new URL(ogImage!);
+        const response = await request.get(pathname + search);
         expect(response.status()).toBe(200);
         expect(response.headers()["content-type"]).toMatch(/^image\//);
     });

@@ -10,9 +10,15 @@ interface Props {
     title: string;
     description?: string;
     noindex?: boolean;
+    type?: "website" | "profile";
 }
 
-const { title, description = SITE.description, noindex = false } = Astro.props;
+const {
+    title,
+    description = SITE.description,
+    noindex = false,
+    type = "profile"
+} = Astro.props;
 
 const siteUrl = Astro.site ?? new URL(SITE.url);
 // Production serves pages as directories (/about → 308 → /about/), so the
@@ -93,7 +99,7 @@ const personSchema = {
         <link rel="sitemap" href="/sitemap.xml" />
 
         <!-- Open Graph / Twitter -->
-        <meta property="og:type" content="profile" />
+        <meta property="og:type" content={type} />
         <meta property="og:site_name" content={SITE.name} />
         <meta property="og:locale" content={SITE.locale} />
         <meta property="og:title" content={title} />
@@ -125,11 +131,13 @@ const personSchema = {
         />
 
         <script is:inline set:html={themeScript} />
-        <script
-            is:inline
-            type="application/ld+json"
-            set:html={JSON.stringify(personSchema)}
-        />
+        {!noindex && (
+            <script
+                is:inline
+                type="application/ld+json"
+                set:html={JSON.stringify(personSchema)}
+            />
+        )}
         <link
             rel="apple-touch-icon"
             sizes="180x180"
