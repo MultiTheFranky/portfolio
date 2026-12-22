@@ -152,4 +152,33 @@ test.describe("Reduced motion", () => {
             )
             .toBe(0);
     });
+
+    test("keyboard focus shows a visible outline on links", async ({
+        page,
+        browserName
+    }) => {
+        // WebKit only tabs to links when "Press Tab to highlight each item" is on
+        test.skip(browserName === "webkit", "WebKit skips links on Tab");
+        await page.goto("/");
+        const focused: string[] = [];
+        for (let i = 0; i < 40; i += 1) {
+            await page.keyboard.press("Tab");
+            const info = await page.evaluate(() => {
+                const el = document.activeElement;
+                if (!el || el.tagName !== "A") return null;
+                const style = getComputedStyle(el);
+                return {
+                    name: el.getAttribute("href") ?? "",
+                    outlineStyle: style.outlineStyle,
+                    outlineWidth: style.outlineWidth
+                };
+            });
+            if (info) {
+                expect(info.outlineStyle, info.name).not.toBe("none");
+                expect(info.outlineWidth, info.name).not.toBe("0px");
+                focused.push(info.name);
+            }
+        }
+        expect(focused.length).toBeGreaterThan(2);
+    });
 });
