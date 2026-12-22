@@ -10,7 +10,8 @@ const navLinks = [
 ];
 
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
-const isCurrent = (href: string) => href === currentPath;
+const normalizePath = (path: string) => path.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => normalizePath(href) === currentPath;
 ---
 
 <style>
