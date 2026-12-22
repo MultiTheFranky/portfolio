@@ -4,3 +4,8 @@ pnpm-workspace.yaml
 playwright-report
 test-results
 .wrangler
+.a0proj
+.hallmark
+dist
+.astro
+.cloudflare
