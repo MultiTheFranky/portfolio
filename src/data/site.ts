@@ -2,11 +2,11 @@ export const SITE = {
     url: "https://multithefranky.com",
     name: "MultiTheFranky",
     author: "Francisco Álamo García",
-    jobTitle: "Software Engineer",
+    jobTitle: "Software Developer Consultant",
     email: "me@multithefranky.com",
     locale: "en_US",
     description:
-        "Francisco “Franky” Álamo García — Software Engineer from Santander, Spain. Full-stack developer working with React, Astro, Node.js and the cloud at Incentro.",
+        "Francisco “Franky” Álamo García — Software Developer Consultant from Santander, Spain. Full-stack developer working with React, Astro, Node.js and the cloud at Incentro.",
     twitter: "@multithefranky"
 };
 
@@ -127,6 +127,22 @@ export const knowledgeGroups: MainKnowledge[] = [
                 icon: "/logos/express.svg",
                 link: "https://expressjs.com/",
                 inverted: true
+            },
+            {
+                name: "Rust",
+                icon: "/logos/rust.svg",
+                link: "https://www.rust-lang.org/",
+                inverted: true
+            },
+            {
+                name: "Java",
+                icon: "/logos/java.svg",
+                link: "https://www.java.com/"
+            },
+            {
+                name: "PHP",
+                icon: "/logos/php.svg",
+                link: "https://www.php.net/"
             },
             {
                 name: "MongoDB",
