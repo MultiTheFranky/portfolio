@@ -41,7 +41,7 @@ test.describe("About page responsive and accessibility", () => {
         const timelineItems = page.locator(".timeline-card");
         expect(await timelineItems.count()).toBeGreaterThanOrEqual(2);
 
-        const secondItem = timelineItems.nth(1);
-        await expect(secondItem.locator(".timeline-heading")).toHaveCount(1);
+        await expect(timelineItems.nth(0)).toHaveClass(/scroll-reveal-left/);
+        await expect(timelineItems.nth(1)).toHaveClass(/scroll-reveal-right/);
     });
 });
