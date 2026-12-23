@@ -32,6 +32,17 @@ test.describe("SEO", () => {
         });
     }
 
+    test("public pages have non-empty, distinct titles", async ({ page }) => {
+        const titles: string[] = [];
+        for (const path of ["/", "/about/"]) {
+            await page.goto(path);
+            const title = (await page.title()).trim();
+            expect(title, `${path} title`).not.toBe("");
+            titles.push(title);
+        }
+        expect(new Set(titles).size).toBe(titles.length);
+    });
+
     test("og:image is reachable", async ({ page, request }) => {
         await page.goto("/");
         const ogImage = await page
