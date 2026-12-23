@@ -57,4 +57,15 @@ test.describe("Home page", () => {
         await page.keyboard.press("Escape");
         await expect(menu).toBeHidden();
     });
+
+    test("timeline alternates sides on large screens", async ({ page }) => {
+        await page.goto("/");
+        await page.setViewportSize({ width: 1280, height: 900 });
+
+        const timelineItems = page.locator(".timeline-card");
+        expect(await timelineItems.count()).toBeGreaterThanOrEqual(2);
+
+        await expect(timelineItems.nth(0)).toHaveClass(/scroll-reveal-left/);
+        await expect(timelineItems.nth(1)).toHaveClass(/scroll-reveal-right/);
+    });
 });
