@@ -163,6 +163,13 @@ const isCurrent = (href: string) => normalizePath(href) === currentPath;
         background: var(--deep-a08);
         border-bottom: 1px solid var(--brand-a02);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+        nav,
+        .nav-item {
+            animation: none;
+        }
+    }
 </style>
 
 <nav class="header-glass sticky top-0 z-50" aria-label="Main navigation">
