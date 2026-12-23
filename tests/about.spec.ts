@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test.describe("About page responsive and accessibility", () => {
     test.beforeEach(async ({ page }) => {
-        await page.goto("/about");
+        await page.goto("/about/");
     });
 
     test("has accessible social links with aria-labels", async ({ page }) => {
