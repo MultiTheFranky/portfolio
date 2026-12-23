@@ -3,7 +3,13 @@ import { SITE } from "../data/site";
 
 export const prerender = true;
 
-const routes = [{ path: "/" }, { path: "/about/" }];
+const pages = import.meta.glob("./*.astro", { eager: true });
+
+const routes = Object.keys(pages)
+    .map((file) => file.replace(/^\.\//, "").replace(/\.astro$/, ""))
+    .filter((name) => name !== "404")
+    .map((name) => ({ path: name === "index" ? "/" : `/${name}/` }))
+    .sort((a, b) => a.path.localeCompare(b.path));
 
 export const GET: APIRoute = ({ site }) => {
     const base = site ?? new URL(SITE.url);
