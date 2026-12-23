@@ -1,8 +1,6 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { getImage } from "astro:assets";
-import aboutImage from "../assets/about.png";
 import { SITE, socials } from "../data/site";
 import "../styles/tailwind.css";
 
@@ -25,14 +23,10 @@ const siteUrl = Astro.site ?? new URL(SITE.url);
 // canonical URL always ends with a slash, regardless of how it was requested
 const canonicalPath = Astro.url.pathname.replace(/\/?$/, "/");
 const canonicalUrl = new URL(canonicalPath, siteUrl).href;
-const ogImage = await getImage({
-    src: aboutImage,
-    width: 630,
-    format: "jpeg"
-});
-const ogImageWidth = String(ogImage.attributes.width ?? 630);
-const ogImageHeight = String(ogImage.attributes.height ?? 832);
-const ogImageUrl = new URL(ogImage.src, siteUrl).href;
+// Static 1200x630 share image served from public/
+const ogImageWidth = "1200";
+const ogImageHeight = "630";
+const ogImageUrl = new URL("/og-image.png", siteUrl).href;
 
 // Applies the theme before first paint to avoid a light/dark flash. It has to
 // stay inline, so its hash is added to the CSP by hand.
@@ -112,7 +106,7 @@ const personSchema = {
         <meta property="profile:first_name" content="Francisco" />
         <meta property="profile:last_name" content="Álamo García" />
         <meta property="profile:username" content={SITE.name} />
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content={SITE.twitter} />
         <meta name="twitter:creator" content={SITE.twitter} />
         <meta name="twitter:title" content={title} />
