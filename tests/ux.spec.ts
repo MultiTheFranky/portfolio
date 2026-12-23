@@ -64,7 +64,7 @@ test.describe("Navigation and UX", () => {
     });
 
     test("keeps spaces between inline elements", async ({ page }) => {
-        await page.goto("/about");
+        await page.goto("/about/");
         await expect(page.getByRole("heading", { level: 1 })).toHaveText(
             /Francisco\sFranky.*\sÁlamo García/
         );
@@ -110,7 +110,7 @@ test.describe("Theme", () => {
         await page.reload();
         await expect(html).toHaveClass(/\bdark\b/);
 
-        await page.goto("/about");
+        await page.goto("/about/");
         await expect(html).toHaveClass(/\bdark\b/);
     });
 
