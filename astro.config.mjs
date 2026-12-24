@@ -7,6 +7,12 @@ import tailwindcss from "@tailwindcss/vite";
 // may not handle. Locally we keep the Cloudflare adapter for deployment.
 const isCI = !!process.env.CI || !!process.env.GITHUB_ACTIONS;
 
+// The e2e tests set PREVIEW_HEADERS to serve the build with the Cloudflare
+// adapter, the only preview that applies public/_headers. Production
+// builds never set it.
+const previewHeaders = !!process.env.PREVIEW_HEADERS;
+const useAdapter = !isCI || previewHeaders;
+
 const config = {
     site: "https://multithefranky.com",
     trailingSlash: "ignore",
@@ -37,11 +43,11 @@ const config = {
         plugins: [tailwindcss()]
     },
     // Use a static output in CI to keep the build simple and portable.
-    output: isCI ? "static" : "server"
+    output: useAdapter ? "server" : "static"
 };
 
-if (!isCI) {
-    // Only attach the Cloudflare adapter when not in CI.
+if (useAdapter) {
+    // Only attach the Cloudflare adapter when not in CI (or for the headers preview).
     // Pages are prerendered, so optimise images at build time with sharp
     // instead of relying on a Cloudflare Images binding at runtime.
     config.adapter = cloudflare({ imageService: "compile" });
