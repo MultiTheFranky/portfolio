@@ -45,6 +45,11 @@ const themeScript = `(() => {
             : "light";
     }
     root.classList.toggle("dark", theme === "dark");
+    document
+        .querySelectorAll('meta[name="theme-color"]')
+        .forEach((meta) => {
+            meta.content = theme === "dark" ? "#0d0950" : "#f8fafc";
+        });
     try {
         if (sessionStorage.getItem("intro-seen")) {
             root.classList.add("intro-seen");
