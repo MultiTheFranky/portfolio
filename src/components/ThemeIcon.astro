@@ -78,6 +78,12 @@ const { id = "themeToggle" } = Astro.props;
         } catch {
             // Storage unavailable (private mode); the toggle still works for this page.
         }
+        // Keep the browser UI color in step with the manual theme choice
+        document
+            .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+            .forEach((meta) => {
+                meta.content = isDark ? "#0d0950" : "#f8fafc";
+            });
         syncPressed();
     };
 

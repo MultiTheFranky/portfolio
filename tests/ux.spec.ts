@@ -114,6 +114,36 @@ test.describe("Theme", () => {
         await expect(html).toHaveClass(/\bdark\b/);
     });
 
+    test("theme-color follows the manual theme toggle", async ({ page }) => {
+        const activeThemeColor = () =>
+            page.evaluate(
+                () =>
+                    [
+                        ...document.querySelectorAll<HTMLMetaElement>(
+                            'meta[name="theme-color"]'
+                        )
+                    ].find(
+                        (meta) =>
+                            !meta.media || window.matchMedia(meta.media).matches
+                    )?.content
+            );
+
+        await page.emulateMedia({ colorScheme: "light" });
+        await page.goto("/");
+        expect(await activeThemeColor()).toBe("#f8fafc");
+
+        await visibleThemeToggle(page).click();
+        await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+        expect(await activeThemeColor()).toBe("#0d0950");
+
+        await page.reload();
+        expect(await activeThemeColor()).toBe("#0d0950");
+
+        await visibleThemeToggle(page).click();
+        await expect(page.locator("html")).not.toHaveClass(/\bdark\b/);
+        expect(await activeThemeColor()).toBe("#f8fafc");
+    });
+
     test("theme toggle is keyboard accessible", async ({ page }) => {
         await page.emulateMedia({ colorScheme: "light" });
         await page.goto("/");
