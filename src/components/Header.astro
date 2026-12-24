@@ -222,7 +222,7 @@ const isCurrent = (href: string) => normalizePath(href) === currentPath;
                         <a
                             href={link.href}
                             class:list={[
-                                "nav-link block py-2 pl-3 pr-4 rounded md:p-0 hover:bg-gray-100 md:hover:bg-transparent dark:hover:bg-white/10 md:dark:hover:bg-transparent",
+                                "nav-link flex min-h-11 items-center py-2 pl-3 pr-4 rounded md:block md:min-h-0 md:p-0 hover:bg-gray-100 md:hover:bg-transparent dark:hover:bg-white/10 md:dark:hover:bg-transparent",
                                 isCurrent(link.href)
                                     ? "text-[#00838a] dark:text-[#00d4df] font-semibold"
                                     : "text-gray-900 dark:text-white"
