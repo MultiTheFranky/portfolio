@@ -164,6 +164,11 @@ const isCurrent = (href: string) => normalizePath(href) === currentPath;
         border-bottom: 1px solid var(--brand-a02);
     }
 
+    :global(html.intro-seen) nav,
+    :global(html.intro-seen) .nav-item {
+        animation: none;
+    }
+
     @media (prefers-reduced-motion: reduce) {
         nav,
         .nav-item {

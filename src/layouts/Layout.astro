@@ -45,6 +45,13 @@ const themeScript = `(() => {
             : "light";
     }
     root.classList.toggle("dark", theme === "dark");
+    try {
+        if (sessionStorage.getItem("intro-seen")) {
+            root.classList.add("intro-seen");
+        } else {
+            sessionStorage.setItem("intro-seen", "1");
+        }
+    } catch {}
 })();`;
 const themeScriptDigest = await crypto.subtle.digest(
     "SHA-256",
