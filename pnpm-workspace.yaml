@@ -3,13 +3,11 @@ packages:
 
 allowBuilds:
   esbuild: true
-  react-vertical-timeline-component: true
   sharp: true
   workerd: true
 
 onlyBuiltDependencies:
   - esbuild
-  - react-vertical-timeline-component
   - sharp
   - workerd
 
