@@ -27,6 +27,25 @@ test.describe("security headers", () => {
     });
 });
 
+test.describe("served security headers", () => {
+    // The dev server does not apply public/_headers; only the production
+    // build served by preview does (always in CI, or via PREVIEW_URL locally)
+    test.skip(
+        !process.env.CI && !process.env.PREVIEW_URL,
+        "needs the production build served by preview"
+    );
+
+    test("/ is served with restrictive headers", async ({ request }) => {
+        const response = await request.get(process.env.PREVIEW_URL ?? "/");
+        expect(response.ok()).toBeTruthy();
+        const served = response.headers();
+        expect(served["permissions-policy"]).toBe(
+            "camera=(), microphone=(), geolocation=()"
+        );
+        expect(served["cross-origin-resource-policy"]).toBe("same-origin");
+    });
+});
+
 test.describe("cache headers", () => {
     const headers = readFileSync(
         join(process.cwd(), "public", "_headers"),
