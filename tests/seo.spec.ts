@@ -43,6 +43,19 @@ test.describe("SEO", () => {
         expect(new Set(titles).size).toBe(titles.length);
     });
 
+    test("public pages expose a Person JSON-LD schema", async ({ page }) => {
+        for (const path of ["/", "/about/"]) {
+            await page.goto(path);
+            const raw = await page
+                .locator('script[type="application/ld+json"]')
+                .first()
+                .textContent();
+            const schema = JSON.parse(raw ?? "{}");
+            expect(schema["@type"]).toBe("Person");
+            expect(schema.name).toMatch(/\S/);
+        }
+    });
+
     test("og:image is reachable", async ({ page, request }) => {
         await page.goto("/");
         const ogImage = await page
