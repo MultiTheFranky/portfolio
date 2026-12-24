@@ -19,7 +19,7 @@ export default defineConfig({
     webServer: {
         // CI tests the production build so build-only regressions are caught
         command: isCI
-            ? "pnpm build && pnpm preview --host 127.0.0.1 --port 4321"
+            ? "PREVIEW_HEADERS=1 pnpm build && PREVIEW_HEADERS=1 pnpm preview --host 127.0.0.1 --port 4321"
             : "pnpm dev",
         url: "http://127.0.0.1:4321",
         reuseExistingServer: !isCI,
