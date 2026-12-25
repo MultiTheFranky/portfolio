@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { SITE, socials } from "../src/data/site";
 
 test.describe("SEO", () => {
     for (const path of ["/", "/about/"]) {
@@ -53,6 +54,8 @@ test.describe("SEO", () => {
             const schema = JSON.parse(raw ?? "{}");
             expect(schema["@type"]).toBe("Person");
             expect(schema.name).toMatch(/\S/);
+            expect(schema.jobTitle).toBe(SITE.jobTitle);
+            expect(schema.sameAs).toEqual(socials.map((s) => s.link));
         }
     });
 
