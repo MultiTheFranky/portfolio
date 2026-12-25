@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 
 export const PAGES = [
     { path: "/", name: "home" },
-    { path: "/about", name: "about" },
+    { path: "/about/", name: "about" },
     { path: "/this-page-does-not-exist", name: "404" }
 ] as const;
 
