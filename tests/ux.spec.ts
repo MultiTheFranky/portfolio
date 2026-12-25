@@ -83,6 +83,20 @@ test.describe("Navigation and UX", () => {
             expect(href).toBe("mailto:me@multithefranky.com");
         }
     });
+
+    test("footer GitHub link announces that it opens a new tab", async ({
+        page
+    }) => {
+        await page.goto("/");
+        const link = page
+            .locator("footer")
+            .getByRole("link", { name: /View source on GitHub/ });
+        await expect(link).toHaveAttribute("target", "_blank");
+        await expect(link).toHaveAttribute(
+            "aria-label",
+            "View source on GitHub (opens in a new tab)"
+        );
+    });
 });
 
 test.describe("Theme", () => {
