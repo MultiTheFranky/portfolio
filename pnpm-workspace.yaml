@@ -13,3 +13,11 @@ onlyBuiltDependencies:
 
 overrides:
   esbuild: 0.28.2
+  domutils: ">=4.1.0"
+  css-what: ">=8.1.0"
+  zod: ">=4.6.6"
+  parse5: ">=8.1.1"
+  "astro-eslint-parser>semver": ">=7.8.6"
+  "eslint-config-airbnb-base>semver": ">=6.3.2 <7"
+  "eslint-plugin-import>semver": ">=6.3.2 <7"
+  "eslint-plugin-react>semver": ">=6.3.2 <7"
