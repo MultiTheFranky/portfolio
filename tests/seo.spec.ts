@@ -56,6 +56,14 @@ test.describe("SEO", () => {
             expect(schema.name).toMatch(/\S/);
             expect(schema.jobTitle).toBe(SITE.jobTitle);
             expect(schema.sameAs).toEqual(socials.map((s) => s.link));
+            expect(schema.worksFor).toEqual({
+                "@type": "Organization",
+                name: "Incentro"
+            });
+            expect(schema.alumniOf).toEqual({
+                "@type": "CollegeOrUniversity",
+                name: "University of Cantabria"
+            });
         }
     });
 
