@@ -19,7 +19,11 @@ const config = {
     security: {
         // Hash every inline script and style so only our own code can run.
         csp: {
-            directives: ["object-src 'none'", "base-uri 'self'"],
+            directives: [
+                "object-src 'none'",
+                "base-uri 'self'",
+                "form-action 'none'"
+            ],
             scriptDirective: {
                 // Cloudflare Web Analytics injects its beacon at the edge
                 resources: ["'self'", "https://static.cloudflareinsights.com"]
