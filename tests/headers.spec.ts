@@ -44,6 +44,17 @@ test.describe("served security headers", () => {
         );
         expect(served["cross-origin-resource-policy"]).toBe("same-origin");
     });
+
+    test("/ ships a CSP that blocks form submissions", async ({ request }) => {
+        const response = await request.get(process.env.PREVIEW_URL ?? "/");
+        expect(response.ok()).toBeTruthy();
+        const html = await response.text();
+        const meta = html.match(
+            /<meta http-equiv="content-security-policy" content="([^"]*)"/i
+        );
+        expect(meta, "CSP meta tag").not.toBeNull();
+        expect(meta?.[1]).toContain("form-action 'none'");
+    });
 });
 
 test.describe("cache headers", () => {
