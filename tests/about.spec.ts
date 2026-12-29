@@ -28,6 +28,16 @@ test.describe("About page responsive and accessibility", () => {
             await expect(portrait).toBeVisible();
             const box = await portrait.boundingBox();
             expect(box?.width ?? 0).toBeGreaterThan(0);
+            const naturalWidth = await portrait.evaluate(async (img) => {
+                const image = img as HTMLImageElement;
+                try {
+                    await image.decode();
+                } catch {
+                    // decode() rejects for broken images; naturalWidth stays 0
+                }
+                return image.naturalWidth;
+            });
+            expect(naturalWidth).toBeGreaterThan(0);
         };
 
         await page.setViewportSize({ width: 375, height: 667 });
