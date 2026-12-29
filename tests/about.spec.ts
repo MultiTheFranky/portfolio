@@ -21,13 +21,27 @@ test.describe("About page responsive and accessibility", () => {
     }, testInfo) => {
         const portrait = page.locator(".profile-image img");
         const expectLayout = async (width: number) => {
+            // Wait until the portrait is loaded and decoded before measuring
+            await expect
+                .poll(
+                    () =>
+                        portrait.evaluate((img) => {
+                            const image = img as HTMLImageElement;
+                            return image.complete && image.naturalWidth > 0;
+                        }),
+                    { message: "portrait image loaded and decoded" }
+                )
+                .toBe(true);
             const scrollWidth = await page.evaluate(
                 () => document.documentElement.scrollWidth
             );
             expect(scrollWidth).toBeLessThanOrEqual(width);
             await expect(portrait).toBeVisible();
             const box = await portrait.boundingBox();
-            expect(box?.width ?? 0).toBeGreaterThan(0);
+            expect(
+                box?.width ?? 0,
+                "portrait bounding box width (image not laid out)"
+            ).toBeGreaterThan(0);
             const naturalWidth = await portrait.evaluate(async (img) => {
                 const image = img as HTMLImageElement;
                 try {
@@ -37,11 +51,13 @@ test.describe("About page responsive and accessibility", () => {
                 }
                 return image.naturalWidth;
             });
-            expect(naturalWidth).toBeGreaterThan(0);
+            expect(
+                naturalWidth,
+                "portrait naturalWidth (image failed to load or decode)"
+            ).toBeGreaterThan(0);
         };
 
         await page.setViewportSize({ width: 375, height: 667 });
-        await page.waitForTimeout(200);
         await expectLayout(375);
         await testInfo.attach("about-mobile", {
             body: await page.screenshot({ fullPage: true }),
@@ -49,7 +65,6 @@ test.describe("About page responsive and accessibility", () => {
         });
 
         await page.setViewportSize({ width: 1280, height: 800 });
-        await page.waitForTimeout(200);
         await expectLayout(1280);
         await testInfo.attach("about-desktop", {
             body: await page.screenshot({ fullPage: true }),
