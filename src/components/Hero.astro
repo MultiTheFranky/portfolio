@@ -113,7 +113,7 @@ const heroSocials = socials.filter((social) =>
             >
                 {stats.map((stat) => (
                     <div class="stat-card">
-                        <dt class="text-sm font-medium text-[var(--fg-muted)]">
+                        <dt class="text-xs font-medium text-[var(--fg-muted)] sm:text-sm">
                             {stat.label}
                         </dt>
                         <dd class="stat-value order-first text-3xl font-extrabold sm:text-4xl">
@@ -234,10 +234,15 @@ const heroSocials = socials.filter((social) =>
         background: var(--surface);
     }
     .stat-card {
-        padding: 0.75rem 1rem;
+        padding: 0.75rem 0.5rem;
         border-radius: 0.5rem;
         border: 1px solid var(--border);
         background: var(--surface);
+    }
+    @media (min-width: 640px) {
+        .stat-card {
+            padding: 0.75rem 1rem;
+        }
     }
     .avatar {
         border-radius: 0.5rem;
