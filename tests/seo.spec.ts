@@ -104,7 +104,9 @@ test.describe("SEO", () => {
 
     test("every sitemap URL responds 200", async ({ request }) => {
         const body = await (await request.get("/sitemap.xml")).text();
-        const locs = [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+        const locs = [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+            (m) => m[1]
+        );
         expect(locs.length).toBeGreaterThan(0);
         for (const loc of locs) {
             const response = await request.get(new URL(loc).pathname);
