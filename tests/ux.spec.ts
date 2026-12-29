@@ -197,38 +197,51 @@ test.describe("Reduced motion", () => {
             .toBe(0);
     });
 
-    test("keyboard focus shows a visible outline on links", async ({
-        page,
-        browserName
-    }) => {
-        // WebKit only tabs to links when "Press Tab to highlight each item" is on
-        test.skip(browserName === "webkit", "WebKit skips links on Tab");
-        await page.goto("/");
-        const focused: string[] = [];
-        for (let i = 0; i < 60; i += 1) {
-            await page.keyboard.press("Tab");
-            const insidePage = await page.evaluate(
-                () =>
-                    !!document.activeElement &&
-                    document.activeElement !== document.body
-            );
-            if (!insidePage) break;
-            const info = await page.evaluate(() => {
-                const el = document.activeElement;
-                if (!el || el.tagName !== "A") return null;
-                const style = getComputedStyle(el);
-                return {
-                    name: el.getAttribute("href") ?? "",
-                    outlineStyle: style.outlineStyle,
-                    outlineWidth: style.outlineWidth
-                };
-            });
-            if (info) {
-                expect(info.outlineStyle, info.name).not.toBe("none");
-                expect(info.outlineWidth, info.name).not.toBe("0px");
-                focused.push(info.name);
+    for (const viewport of [
+        { width: 1280, height: 800, name: "desktop" },
+        { width: 375, height: 667, name: "phone" }
+    ]) {
+        test(`keyboard focus shows a visible outline on links and buttons (${viewport.name})`, async ({
+            page,
+            browserName
+        }) => {
+            // WebKit only tabs to links when "Press Tab to highlight each item" is on
+            test.skip(browserName === "webkit", "WebKit skips links on Tab");
+            await page.setViewportSize(viewport);
+            await page.goto("/");
+            const focused: string[] = [];
+            for (let i = 0; i < 60; i += 1) {
+                await page.keyboard.press("Tab");
+                const insidePage = await page.evaluate(
+                    () =>
+                        !!document.activeElement &&
+                        document.activeElement !== document.body
+                );
+                if (!insidePage) break;
+                const info = await page.evaluate(() => {
+                    const el = document.activeElement;
+                    if (!el || (el.tagName !== "A" && el.tagName !== "BUTTON"))
+                        return null;
+                    const style = getComputedStyle(el);
+                    return {
+                        name:
+                            el.tagName === "BUTTON"
+                                ? `button#${el.id}`
+                                : (el.getAttribute("href") ?? ""),
+                        outlineStyle: style.outlineStyle,
+                        outlineWidth: style.outlineWidth
+                    };
+                });
+                if (info) {
+                    expect(info.outlineStyle, info.name).not.toBe("none");
+                    expect(info.outlineWidth, info.name).not.toBe("0px");
+                    focused.push(info.name);
+                }
             }
-        }
-        expect(focused.length).toBeGreaterThan(2);
-    });
+            expect(focused.length).toBeGreaterThan(2);
+            if (viewport.name === "phone") {
+                expect(focused).toContain("button#menu-toggle");
+            }
+        });
+    }
 });
