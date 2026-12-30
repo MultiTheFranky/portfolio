@@ -4,9 +4,10 @@ import airbnbBase from "eslint-config-airbnb-base";
 import airbnbTs from "eslint-config-airbnb-typescript";
 import prettierConfig from "eslint-config-prettier";
 import importPlugin from "eslint-plugin-import";
-import reactPlugin from "eslint-plugin-react";
-import reactHooksPlugin from "eslint-plugin-react-hooks";
-import jsxA11yPlugin from "eslint-plugin-jsx-a11y";
+
+// airbnb-typescript still sets a React rule; the React plugin is not installed
+const withoutReactRules = (rules) =>
+    Object.fromEntries(Object.entries(rules).filter(([name]) => !name.startsWith("react/")));
 
 export default [
     // Ignore node_modules and build outputs
@@ -23,16 +24,12 @@ export default [
             parserOptions: airbnbBase.parserOptions || {}
         },
         plugins: {
-            import: importPlugin,
-            react: reactPlugin,
-            "react-hooks": reactHooksPlugin,
-            "jsx-a11y": jsxA11yPlugin
+            import: importPlugin
         },
         rules: {
             ...airbnbBase.rules,
-            ...airbnbTs.rules,
-            ...prettierConfig.rules,
-            "react/jsx-filename-extension": "off"
+            ...withoutReactRules(airbnbTs.rules),
+            ...prettierConfig.rules
         }
     },
 
