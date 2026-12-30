@@ -7,7 +7,9 @@ import importPlugin from "eslint-plugin-import";
 
 // airbnb-typescript still sets a React rule; the React plugin is not installed
 const withoutReactRules = (rules) =>
-    Object.fromEntries(Object.entries(rules).filter(([name]) => !name.startsWith("react/")));
+    Object.fromEntries(
+        Object.entries(rules).filter(([name]) => !name.startsWith("react/"))
+    );
 
 export default [
     // Ignore node_modules and build outputs
