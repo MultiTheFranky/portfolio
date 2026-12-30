@@ -1,6 +1,29 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { PAGES, VIEWPORTS, trackPageErrors } from "./helpers";
+
+/**
+ * Waits until no finite animation or transition is still running. Infinite
+ * decorative loops are ignored because they never settle.
+ */
+const waitForAnimationsToSettle = (page: Page) =>
+    expect
+        .poll(
+            () =>
+                page.evaluate(
+                    () =>
+                        document.getAnimations().filter((animation) => {
+                            const timing =
+                                animation.effect?.getComputedTiming();
+                            return (
+                                animation.playState === "running" &&
+                                timing?.iterations !== Infinity
+                            );
+                        }).length
+                ),
+            { message: "animations should finish", timeout: 10_000 }
+        )
+        .toBe(0);
 
 for (const { path, name } of PAGES) {
     test.describe(`${name} page quality`, () => {
@@ -118,7 +141,7 @@ for (const { path, name } of PAGES) {
                     theme === "dark" ? /\bdark\b/ : /^(?!.*\bdark\b)/
                 );
                 // Let entrance animations settle before measuring contrast
-                await page.waitForTimeout(2000);
+                await waitForAnimationsToSettle(page);
 
                 const results = await new AxeBuilder({ page })
                     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
@@ -145,7 +168,7 @@ for (const { path, name } of PAGES) {
                 "aria-expanded",
                 "true"
             );
-            await page.waitForTimeout(500);
+            await waitForAnimationsToSettle(page);
 
             const results = await new AxeBuilder({ page })
                 .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
