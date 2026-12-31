@@ -182,6 +182,36 @@ for (const { path, name } of PAGES) {
             expect(summary).toEqual([]);
         });
 
+        test("has no accessibility violations with the mobile menu open (dark)", async ({
+            page
+        }) => {
+            test.slow();
+            await page.emulateMedia({
+                colorScheme: "dark",
+                reducedMotion: "reduce"
+            });
+            await page.setViewportSize({ width: 375, height: 812 });
+            await page.goto(path);
+            await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+            await page.locator("#menu-toggle").click();
+            await expect(page.locator("#menu-toggle")).toHaveAttribute(
+                "aria-expanded",
+                "true"
+            );
+            await waitForAnimationsToSettle(page);
+
+            const results = await new AxeBuilder({ page })
+                .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+                .analyze();
+            const summary = results.violations.map(
+                ({ id, help, nodes }) =>
+                    `${id}: ${help} (${nodes
+                        .map((node) => node.target.join(" "))
+                        .join(", ")})`
+            );
+            expect(summary).toEqual([]);
+        });
+
         for (const viewport of VIEWPORTS) {
             test(`has no horizontal overflow at ${viewport.width}px (${viewport.name})`, async ({
                 page
