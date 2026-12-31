@@ -42,6 +42,8 @@ test.describe("Home page", () => {
         );
         await visibleThemeToggle(page).click();
         await expect(html).toHaveClass(wasDark ? /^(?!.*dark)/ : /dark/);
+        await page.reload();
+        await expect(html).toHaveClass(wasDark ? /^(?!.*dark)/ : /dark/);
     });
 
     test("mobile menu opens and closes", async ({ page }) => {
