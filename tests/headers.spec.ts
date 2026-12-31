@@ -55,6 +55,21 @@ test.describe("served security headers", () => {
         expect(meta, "CSP meta tag").not.toBeNull();
         expect(meta?.[1]).toContain("form-action 'none'");
     });
+
+    for (const asset of ["/logos/github.svg", "/socials/github.svg"]) {
+        test(`${asset} is served with a one day revalidating cache`, async ({
+            request
+        }) => {
+            const url = process.env.PREVIEW_URL
+                ? new URL(asset, process.env.PREVIEW_URL).toString()
+                : asset;
+            const response = await request.get(url);
+            expect(response.ok()).toBeTruthy();
+            const cacheControl = response.headers()["cache-control"];
+            expect(cacheControl).toContain("max-age=86400");
+            expect(cacheControl).toContain("must-revalidate");
+        });
+    }
 });
 
 test.describe("cache headers", () => {
