@@ -196,6 +196,75 @@ test.describe("Theme", () => {
     });
 });
 
+test.describe("Footer link hover contraste", () => {
+    for (const scheme of ["light", "dark"] as const) {
+        test(`footer link hover contraste is at least 4.5:1 (${scheme})`, async ({
+            page
+        }) => {
+            await page.emulateMedia({ colorScheme: scheme });
+            await page.goto("/");
+            const link = page
+                .locator("footer .footer-link")
+                .locator("visible=true")
+                .first();
+            await link.hover();
+            // The footer link animates its color for 0.3s
+            await page.waitForTimeout(600);
+            const ratio = await link.evaluate((el) => {
+                const parse = (css: string) => {
+                    const ctx = document
+                        .createElement("canvas")
+                        .getContext("2d")!;
+                    ctx.clearRect(0, 0, 1, 1);
+                    ctx.fillStyle = css;
+                    ctx.fillRect(0, 0, 1, 1);
+                    const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+                    return { r, g, b, a: a / 255 };
+                };
+                const text = parse(getComputedStyle(el).color);
+                let bg = { r: 255, g: 255, b: 255, a: 1 };
+                const layers = [];
+                for (let n: Element | null = el; n; n = n.parentElement) {
+                    const c = parse(getComputedStyle(n).backgroundColor);
+                    if (c.a > 0) layers.push(c);
+                    if (c.a === 1) break;
+                }
+                for (const c of layers.reverse()) {
+                    bg = {
+                        r: c.r * c.a + bg.r * (1 - c.a),
+                        g: c.g * c.a + bg.g * (1 - c.a),
+                        b: c.b * c.a + bg.b * (1 - c.a),
+                        a: 1
+                    };
+                }
+                const lum = ({
+                    r,
+                    g,
+                    b
+                }: {
+                    r: number;
+                    g: number;
+                    b: number;
+                }) => {
+                    const f = (v: number) => {
+                        const s = v / 255;
+                        return s <= 0.03928
+                            ? s / 12.92
+                            : ((s + 0.055) / 1.055) ** 2.4;
+                    };
+                    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+                };
+                const [hi, lo] = [lum(text), lum(bg)].sort((x, y) => y - x);
+                return (hi + 0.05) / (lo + 0.05);
+            });
+            console.log(
+                `footer-link hover contrast (${scheme}): ${ratio.toFixed(2)}:1`
+            );
+            expect(ratio).toBeGreaterThanOrEqual(4.5);
+        });
+    }
+});
+
 test.describe("Reduced motion", () => {
     test("content is visible without animations", async ({ page }) => {
         await page.emulateMedia({ reducedMotion: "reduce" });
