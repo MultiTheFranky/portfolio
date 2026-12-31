@@ -2,6 +2,8 @@ export const SITE = {
     url: "https://multithefranky.com",
     name: "MultiTheFranky",
     author: "Francisco Álamo García",
+    firstName: "Francisco",
+    lastName: "Álamo García",
     jobTitle: "Software Developer Consultant",
     email: "me@multithefranky.com",
     locale: "en_US",
