@@ -11,6 +11,11 @@ const navLinks = [
 
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 const normalizePath = (path: string) => path.replace(/\/$/, "") || "/";
+// Hash anchors (/#timeline, /#knowledge) cannot be marked current here: the
+// URL fragment is never sent to the server, so Astro.url has no hash at build
+// time. Only whole-page links get aria-current.
+// The "Skills" label is kept: tests/ux.spec.ts looks the link up by that name
+// and index.spec.ts expects the section heading to match /Knowledge/.
 const isCurrent = (href: string) => normalizePath(href) === currentPath;
 ---
 
@@ -241,6 +246,7 @@ const isCurrent = (href: string) => normalizePath(href) === currentPath;
                 <li class="nav-item">
                     <a
                         href={`mailto:${SITE.email}`}
+                        aria-label="Contact — opens your email app"
                         class="contact-pill inline-flex min-h-11 items-center mt-2 md:mt-0 md:min-h-0 px-4 py-2 rounded-full text-sm font-semibold text-white"
                     >
                         Contact
