@@ -53,6 +53,33 @@ test.describe("Navigation and UX", () => {
         await expect(toggle).toHaveAttribute("aria-expanded", "false");
     });
 
+    test("mobile menu scrolls to the last link on a short viewport", async ({
+        page
+    }) => {
+        await page.setViewportSize({ width: 375, height: 500 });
+        await page.goto("/");
+        await page.locator("#menu-toggle").click();
+        const menu = page.locator("#navbar-default");
+        await expect(menu.getByRole("link").first()).toBeFocused();
+        const last = menu.getByRole("link").last();
+        await last.scrollIntoViewIfNeeded();
+        await expect(last).toBeInViewport({ ratio: 1 });
+    });
+
+    test("Escape closes the mobile menu and refocuses the toggle", async ({
+        page
+    }) => {
+        await page.setViewportSize({ width: 375, height: 667 });
+        await page.goto("/");
+        const toggle = page.locator("#menu-toggle");
+        await toggle.click();
+        await expect(toggle).toHaveAttribute("aria-expanded", "true");
+        await page.keyboard.press("Escape");
+        await expect(page.locator("#navbar-default")).toBeHidden();
+        await expect(toggle).toHaveAttribute("aria-expanded", "false");
+        await expect(toggle).toBeFocused();
+    });
+
     test("header stays visible while scrolling", async ({ page }) => {
         await page.goto("/");
         await page.evaluate(() =>
