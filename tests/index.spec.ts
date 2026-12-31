@@ -28,9 +28,11 @@ test.describe("Home page", () => {
             "content",
             /^https:\/\/multithefranky\.com\//
         );
-        const jsonLd = await page
+        // hasText does not match <script> contents, so read them directly
+        const blocks = await page
             .locator('script[type="application/ld+json"]')
-            .textContent();
+            .evaluateAll((els) => els.map((el) => el.textContent ?? ""));
+        const jsonLd = blocks.find((text) => /"@type":\s*"Person"/.test(text));
         expect(JSON.parse(jsonLd ?? "{}")["@type"]).toBe("Person");
     });
 

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { SITE, socials } from "../src/data/site";
+import { SITE, knowledgeGroups, socials } from "../src/data/site";
 
 test.describe("SEO", () => {
     for (const path of ["/", "/about/"]) {
@@ -55,6 +55,10 @@ test.describe("SEO", () => {
             expect(schema["@type"]).toBe("Person");
             expect(schema.name).toMatch(/\S/);
             expect(schema.jobTitle).toBe(SITE.jobTitle);
+            expect(schema.description).toBe(SITE.description);
+            expect(schema.knowsAbout).toEqual(
+                knowledgeGroups.map((g) => g.name)
+            );
             expect(schema.sameAs).toEqual(socials.map((s) => s.link));
             expect(schema.worksFor).toEqual({
                 "@type": "Organization",
@@ -65,6 +69,19 @@ test.describe("SEO", () => {
                 name: "University of Cantabria"
             });
         }
+    });
+
+    test("home exposes a WebSite JSON-LD block", async ({ page }) => {
+        await page.goto("/");
+        const blocks = await page
+            .locator('script[type="application/ld+json"]')
+            .allTextContents();
+        const site = blocks
+            .map((raw) => JSON.parse(raw))
+            .find((s) => s["@type"] === "WebSite");
+        expect(site).toBeDefined();
+        expect(site.name).toBe(SITE.name);
+        expect(site.url).toMatch(/^https?:\/\//);
     });
 
     test("og:image is reachable", async ({ page, request }) => {
