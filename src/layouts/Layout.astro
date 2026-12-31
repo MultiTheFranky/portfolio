@@ -127,8 +127,8 @@ const websiteSchema = {
             property="og:image:alt"
             content={`Card with a portrait photo of ${SITE.author}, ${SITE.jobTitle} from Santander, Spain`}
         />
-        <meta property="profile:first_name" content="Francisco" />
-        <meta property="profile:last_name" content="Álamo García" />
+        <meta property="profile:first_name" content={SITE.firstName} />
+        <meta property="profile:last_name" content={SITE.lastName} />
         <meta property="profile:username" content={SITE.name} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content={SITE.twitter} />
