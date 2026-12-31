@@ -1,7 +1,7 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { SITE, socials } from "../data/site";
+import { SITE, knowledgeGroups, socials } from "../data/site";
 import "../styles/tailwind.css";
 
 interface Props {
@@ -72,6 +72,8 @@ const personSchema = {
     name: SITE.author,
     alternateName: ["Franky", SITE.name],
     jobTitle: SITE.jobTitle,
+    description: SITE.description,
+    knowsAbout: knowledgeGroups.map((group) => group.name),
     url: siteUrl.href,
     email: `mailto:${SITE.email}`,
     image: ogImageUrl,
@@ -86,6 +88,13 @@ const personSchema = {
         addressCountry: "ES"
     },
     sameAs: socials.map((social) => social.link)
+};
+
+const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE.name,
+    url: siteUrl.href
 };
 ---
 
@@ -145,6 +154,13 @@ const personSchema = {
                 is:inline
                 type="application/ld+json"
                 set:html={JSON.stringify(personSchema)}
+            />
+        )}
+        {!noindex && (
+            <script
+                is:inline
+                type="application/ld+json"
+                set:html={JSON.stringify(websiteSchema)}
             />
         )}
         <link
