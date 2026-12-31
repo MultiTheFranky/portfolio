@@ -29,7 +29,9 @@ test.describe("Home page", () => {
             /^https:\/\/multithefranky\.com\//
         );
         const jsonLd = await page
-            .locator('script[type="application/ld+json"]')
+            .locator('script[type="application/ld+json"]', {
+                hasText: /"@type":\s*"Person"/,
+            })
             .textContent();
         expect(JSON.parse(jsonLd ?? "{}")["@type"]).toBe("Person");
     });
