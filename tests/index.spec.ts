@@ -30,7 +30,7 @@ test.describe("Home page", () => {
         );
         const jsonLd = await page
             .locator('script[type="application/ld+json"]', {
-                hasText: /"@type":\s*"Person"/,
+                hasText: /"@type":\s*"Person"/
             })
             .textContent();
         expect(JSON.parse(jsonLd ?? "{}")["@type"]).toBe("Person");
