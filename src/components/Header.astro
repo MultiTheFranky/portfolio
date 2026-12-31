@@ -34,7 +34,7 @@ const isCurrent = (href: string) => normalizePath(href) === currentPath;
 
     /* Header entrance animation */
     nav {
-        animation: header-slide-down 0.8s ease-out;
+        animation: header-slide-down 0.4s ease-out;
     }
 
     @keyframes header-slide-down {
@@ -108,20 +108,20 @@ const isCurrent = (href: string) => normalizePath(href) === currentPath;
 
     /* Floating animation for nav items */
     .nav-item {
-        animation: nav-float 0.6s ease-out backwards;
+        animation: nav-float 0.4s ease-out backwards;
     }
 
     .nav-item:nth-child(1) {
-        animation-delay: 0.1s;
+        animation-delay: 0.05s;
     }
     .nav-item:nth-child(2) {
-        animation-delay: 0.2s;
+        animation-delay: 0.1s;
     }
     .nav-item:nth-child(3) {
-        animation-delay: 0.3s;
+        animation-delay: 0.15s;
     }
     .nav-item:nth-child(4) {
-        animation-delay: 0.4s;
+        animation-delay: 0.2s;
     }
 
     @keyframes nav-float {
