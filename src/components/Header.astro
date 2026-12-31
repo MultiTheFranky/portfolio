@@ -215,7 +215,10 @@ const isCurrent = (href: string) => normalizePath(href) === currentPath;
                 </svg>
             </button>
         </div>
-        <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+        <div
+            class="hidden w-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto md:block md:w-auto md:max-h-none md:overflow-visible"
+            id="navbar-default"
+        >
             <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-gray-200 dark:border-white/10 rounded-lg md:flex-row md:items-center md:space-x-8 md:mt-0 md:border-0">
                 {navLinks.map((link) => (
                     <li class="nav-item">
@@ -263,7 +266,9 @@ const isCurrent = (href: string) => normalizePath(href) === currentPath;
         };
 
         toggle.addEventListener("click", () => {
-            setOpen(toggle.getAttribute("aria-expanded") !== "true");
+            const open = toggle.getAttribute("aria-expanded") !== "true";
+            setOpen(open);
+            if (open) menu.querySelector("a")?.focus();
         });
 
         menu.querySelectorAll("a").forEach((link) =>
