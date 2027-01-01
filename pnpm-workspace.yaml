@@ -20,3 +20,4 @@ overrides:
   "astro-eslint-parser>semver": ">=7.8.6"
   "eslint-config-airbnb-base>semver": ">=6.3.2 <8"
   "eslint-plugin-import>semver": ">=6.3.2 <8"
+  ws: "^8.23.4"
