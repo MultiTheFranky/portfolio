@@ -208,8 +208,11 @@ test.describe("Footer link hover contraste", () => {
                 .locator("visible=true")
                 .first();
             await link.hover();
-            // The footer link animates its color for 0.3s
-            await page.waitForTimeout(600);
+            // The footer link animates its color for 0.3s: wait for the
+            // running CSS transitions on it to finish.
+            await link.evaluate((el) =>
+                Promise.allSettled(el.getAnimations().map((a) => a.finished))
+            );
             const ratio = await link.evaluate((el) => {
                 const parse = (css: string) => {
                     const ctx = document
