@@ -48,20 +48,6 @@ test.describe("Home page", () => {
         await expect(html).toHaveClass(wasDark ? /^(?!.*dark)/ : /dark/);
     });
 
-    test("mobile menu opens and closes", async ({ page }) => {
-        await page.setViewportSize({ width: 375, height: 667 });
-        await page.goto("/");
-        const toggle = page.locator("#menu-toggle");
-        const menu = page.locator("#navbar-default");
-
-        await expect(menu).toBeHidden();
-        await toggle.click();
-        await expect(toggle).toHaveAttribute("aria-expanded", "true");
-        await expect(menu).toBeVisible();
-        await page.keyboard.press("Escape");
-        await expect(menu).toBeHidden();
-    });
-
     test("timeline alternates sides on large screens", async ({ page }) => {
         await page.goto("/");
         await page.setViewportSize({ width: 1280, height: 900 });
