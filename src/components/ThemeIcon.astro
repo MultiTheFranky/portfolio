@@ -82,7 +82,7 @@ const { id = "themeToggle" } = Astro.props;
         document
             .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
             .forEach((meta) => {
-                meta.content = isDark ? "#0d0950" : "#f8fafc";
+                meta.content = isDark ? "#0b1120" : "#f8fafc";
             });
         syncPressed();
     };
