@@ -371,19 +371,6 @@ body {
     transform: rotate(5deg) scale(1.1);
 }
 
-/* ===== GLASS MORPHISM ===== */
-.glass {
-    background: var(--white-a01);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--white-a02);
-}
-
-.dark .glass {
-    background: var(--deep-a03);
-    border: 1px solid var(--brand-a02);
-}
-
 /* ===== ANIMATED BORDERS ===== */
 /* ===== PARTICLE BACKGROUND ===== */
 .particles-bg {
