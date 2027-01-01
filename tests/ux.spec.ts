@@ -9,9 +9,17 @@ test.describe("Navigation and UX", () => {
         // WebKit only tabs to links when "Press Tab to highlight each item" is on
         test.skip(browserName === "webkit", "WebKit skips links on Tab");
         await page.goto("/");
-        await page.keyboard.press("Tab");
         const skipLink = page.getByRole("link", { name: "Skip to content" });
-        await expect(skipLink).toBeFocused();
+        // The dev server can reload the page right after load (dependency
+        // optimization), dropping a Tab pressed too early; retry from a
+        // clean focus state until the first Tab lands on the skip link
+        await expect(async () => {
+            await page.evaluate(() => {
+                (document.activeElement as HTMLElement | null)?.blur();
+            });
+            await page.keyboard.press("Tab");
+            await expect(skipLink).toBeFocused({ timeout: 1000 });
+        }).toPass({ timeout: 10000 });
         await expect(skipLink).toBeVisible();
         await page.keyboard.press("Enter");
         await expect(page).toHaveURL(/#main-content$/);
