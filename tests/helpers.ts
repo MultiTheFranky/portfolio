@@ -6,6 +6,9 @@ export const PAGES = [
     { path: "/this-page-does-not-exist", name: "404" }
 ] as const;
 
+/** Public pages that are indexed and listed in the sitemap. */
+export const PUBLIC_PATHS = ["/", "/about/"] as const;
+
 export const VIEWPORTS = [
     { width: 320, height: 640, name: "small phone" },
     { width: 375, height: 667, name: "phone" },
