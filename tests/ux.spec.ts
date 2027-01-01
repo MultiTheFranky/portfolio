@@ -365,3 +365,19 @@ test.describe("About heading hierarchy", () => {
         });
     }
 });
+
+test.describe("Hero social chips touch target", () => {
+    test("social chips are at least 44px at 375px", async ({ page }) => {
+        await page.setViewportSize({ width: 375, height: 667 });
+        await page.goto("/");
+        const chips = page.locator("a.social-chip");
+        const count = await chips.count();
+        expect(count).toBeGreaterThan(0);
+        for (let i = 0; i < count; i++) {
+            const box = await chips.nth(i).boundingBox();
+            expect(box).not.toBeNull();
+            expect(box!.width).toBeGreaterThanOrEqual(44);
+            expect(box!.height).toBeGreaterThanOrEqual(44);
+        }
+    });
+});
