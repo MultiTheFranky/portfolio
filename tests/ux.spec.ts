@@ -381,3 +381,28 @@ test.describe("Hero social chips touch target", () => {
         }
     });
 });
+
+test.describe("Hero stats layout", () => {
+    test("stat labels fit inside their cards at 320px", async ({ page }) => {
+        await page.setViewportSize({ width: 320, height: 640 });
+        await page.goto("/");
+        const cards = page.locator(".stat-card");
+        const count = await cards.count();
+        expect(count).toBeGreaterThan(0);
+        for (let i = 0; i < count; i++) {
+            const overflow = await cards.nth(i).evaluate((card) => {
+                const cardRight = card.getBoundingClientRect().right;
+                return [...card.children].map(
+                    (el) =>
+                        el.scrollWidth -
+                        el.clientWidth +
+                        Math.max(
+                            0,
+                            el.getBoundingClientRect().right - cardRight
+                        )
+                );
+            });
+            for (const extra of overflow) expect(extra).toBeLessThanOrEqual(0);
+        }
+    });
+});
