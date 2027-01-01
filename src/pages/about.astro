@@ -134,7 +134,7 @@ export const prerender = true;
                 <h2 class="text-center text-3xl sm:text-4xl font-semibold leading-8 section-title">
                     Find me online
                 </h2>
-                <div class="mx-auto mt-6 grid max-w-lg grid-cols-3 sm:grid-cols-6 gap-6 items-center justify-items-center">
+                <div class="mx-auto mt-6 grid max-w-lg grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-6 items-center justify-items-center">
                     {socials.map((item, i) => (
                         <a
                             href={item.link}
@@ -337,11 +337,17 @@ export const prerender = true;
             /* Social card animations */
             .social-card {
                 position: relative;
-                padding: 1rem;
+                padding: 0.5rem;
                 border-radius: 1rem;
                 opacity: 0;
                 animation: social-reveal 0.5s ease-out forwards;
                 animation-delay: calc(var(--index) * 100ms + 400ms);
+            }
+
+            @media (min-width: 640px) {
+                .social-card {
+                    padding: 1rem;
+                }
             }
 
             @keyframes social-reveal {
