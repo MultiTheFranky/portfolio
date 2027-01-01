@@ -175,10 +175,10 @@ test.describe("Theme", () => {
 
         await visibleThemeToggle(page).click();
         await expect(page.locator("html")).toHaveClass(/\bdark\b/);
-        expect(await activeThemeColor()).toBe("#0d0950");
+        expect(await activeThemeColor()).toBe("#0b1120");
 
         await page.reload();
-        expect(await activeThemeColor()).toBe("#0d0950");
+        expect(await activeThemeColor()).toBe("#0b1120");
 
         await visibleThemeToggle(page).click();
         await expect(page.locator("html")).not.toHaveClass(/\bdark\b/);
