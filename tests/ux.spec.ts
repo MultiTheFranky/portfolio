@@ -387,6 +387,7 @@ test.describe("Hero stats layout", () => {
         await page.setViewportSize({ width: 320, height: 640 });
         await page.goto("/");
         const cards = page.locator(".stat-card");
+        await expect(cards).toHaveCount(3);
         const count = await cards.count();
         expect(count).toBeGreaterThan(0);
         for (let i = 0; i < count; i++) {
