@@ -344,3 +344,24 @@ test.describe("Reduced motion", () => {
         });
     }
 });
+
+test.describe("About heading hierarchy", () => {
+    for (const width of [375, 1280]) {
+        test(`h1 is at least as large as the section h2 at ${width}px`, async ({
+            page
+        }) => {
+            await page.setViewportSize({ width, height: 800 });
+            await page.goto("/about/");
+            const fontSize = (selector: string) =>
+                page
+                    .locator(selector)
+                    .first()
+                    .evaluate((el) =>
+                        parseFloat(getComputedStyle(el).fontSize)
+                    );
+            const h1 = await fontSize("main h1");
+            const h2 = await fontSize("main h2");
+            expect(h1).toBeGreaterThanOrEqual(h2);
+        });
+    }
+});
