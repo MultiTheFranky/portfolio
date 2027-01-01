@@ -1,8 +1,9 @@
 import { test, expect } from "@playwright/test";
 import { SITE, knowledgeGroups, socials } from "../src/data/site";
+import { PUBLIC_PATHS } from "./helpers";
 
 test.describe("SEO", () => {
-    for (const path of ["/", "/about/"]) {
+    for (const path of PUBLIC_PATHS) {
         test(`${path} has unique title, description and social metadata`, async ({
             page
         }) => {
@@ -35,7 +36,7 @@ test.describe("SEO", () => {
 
     test("public pages have non-empty, distinct titles", async ({ page }) => {
         const titles: string[] = [];
-        for (const path of ["/", "/about/"]) {
+        for (const path of PUBLIC_PATHS) {
             await page.goto(path);
             const title = (await page.title()).trim();
             expect(title, `${path} title`).not.toBe("");
@@ -44,8 +45,22 @@ test.describe("SEO", () => {
         expect(new Set(titles).size).toBe(titles.length);
     });
 
+    test("/about without trailing slash matches /about/", async ({
+        request
+    }) => {
+        const bare = await request.get("/about", { maxRedirects: 0 });
+        const slashed = await request.get("/about/");
+        expect(slashed.status()).toBe(200);
+        if (bare.status() >= 300 && bare.status() < 400) {
+            expect(bare.headers()["location"]).toMatch(/\/about\/$/);
+        } else {
+            expect(bare.status()).toBe(200);
+            expect(await bare.text()).toBe(await slashed.text());
+        }
+    });
+
     test("public pages expose a Person JSON-LD schema", async ({ page }) => {
-        for (const path of ["/", "/about/"]) {
+        for (const path of PUBLIC_PATHS) {
             await page.goto(path);
             const raw = await page
                 .locator('script[type="application/ld+json"]')
