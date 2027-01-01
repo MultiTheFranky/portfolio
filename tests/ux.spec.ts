@@ -430,3 +430,20 @@ test.describe("Hero stats layout", () => {
         }
     });
 });
+
+test.describe("Header nav touch target", () => {
+    test("desktop nav links are at least 44px tall at 1280px", async ({
+        page
+    }) => {
+        await page.setViewportSize({ width: 1280, height: 800 });
+        await page.goto("/");
+        const links = page.locator("#navbar-default a.nav-link");
+        const count = await links.count();
+        expect(count).toBeGreaterThan(0);
+        for (let i = 0; i < count; i++) {
+            const box = await links.nth(i).boundingBox();
+            expect(box).not.toBeNull();
+            expect(box!.height).toBeGreaterThanOrEqual(43.99);
+        }
+    });
+});
