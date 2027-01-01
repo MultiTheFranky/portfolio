@@ -2,6 +2,8 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { SITE, knowledgeGroups, socials } from "../data/site";
+import { getImage } from "astro:assets";
+import aboutImage from "../assets/about.png";
 import "../styles/tailwind.css";
 
 interface Props {
@@ -65,6 +67,9 @@ const themeScriptDigest = await crypto.subtle.digest(
 Astro.csp?.insertScriptHash(
     `sha256-${btoa(String.fromCharCode(...new Uint8Array(themeScriptDigest)))}`
 );
+
+const portrait = await getImage({ src: aboutImage, width: 512 });
+const portraitUrl = new URL(portrait.src, siteUrl).href;
 
 const personSchema = {
     "@context": "https://schema.org",
