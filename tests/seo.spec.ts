@@ -169,4 +169,19 @@ test.describe("SEO", () => {
             expect(response.status(), asset).toBe(200);
         }
     });
+
+    test("web manifest colours match the page theme", async ({ request }) => {
+        const manifestResponse = await request.get("/site.webmanifest");
+        expect(manifestResponse.status()).toBe(200);
+        const manifest = await manifestResponse.json();
+        const html = await (await request.get("/")).text();
+        const themeColor = (scheme: string) =>
+            html.match(
+                new RegExp(
+                    `<meta name="theme-color" content="(#[0-9a-fA-F]{6})" media="\\(prefers-color-scheme: ${scheme}\\)"`
+                )
+            )?.[1];
+        expect(manifest.theme_color).toBe(themeColor("light"));
+        expect(manifest.background_color).toBe(themeColor("dark"));
+    });
 });

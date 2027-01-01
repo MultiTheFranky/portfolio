@@ -50,7 +50,7 @@ const themeScript = `(() => {
     document
         .querySelectorAll('meta[name="theme-color"]')
         .forEach((meta) => {
-            meta.content = theme === "dark" ? "#0d0950" : "#f8fafc";
+            meta.content = theme === "dark" ? "#0b1120" : "#f8fafc";
         });
     try {
         if (sessionStorage.getItem("intro-seen")) {
@@ -149,7 +149,7 @@ const websiteSchema = {
         />
         <meta
             name="theme-color"
-            content="#0d0950"
+            content="#0b1120"
             media="(prefers-color-scheme: dark)"
         />
 
