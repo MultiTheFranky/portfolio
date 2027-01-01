@@ -46,6 +46,9 @@ const config = {
     vite: {
         plugins: [tailwindcss()]
     },
+    devToolbar: {
+        enabled: false
+    },
     // Use a static output in CI to keep the build simple and portable.
     output: useAdapter ? "server" : "static"
 };
