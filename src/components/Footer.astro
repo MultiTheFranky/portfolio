@@ -67,7 +67,7 @@ import { SITE } from "../data/site";
             width: 100%;
             height: 1px;
             background: var(--brand-a05);
-            animation: footer-line-slide 8s linear infinite;
+            animation: footer-line-slide 8s linear 3;
         }
 
         @keyframes footer-line-slide {
@@ -123,7 +123,7 @@ import { SITE } from "../data/site";
 
         .heart-icon {
             display: inline-block;
-            animation: heartbeat 1.5s ease-in-out infinite;
+            animation: heartbeat 1.5s ease-in-out 3;
         }
 
         @keyframes heartbeat {
@@ -142,7 +142,8 @@ import { SITE } from "../data/site";
             }
         }
 
-        .footer-heart:hover .heart-icon {
+        .footer-heart:hover .heart-icon,
+        .footer-heart:focus-within .heart-icon {
             animation: heartbeat-fast 0.5s ease-in-out infinite;
         }
 
@@ -165,7 +166,8 @@ import { SITE } from "../data/site";
             .footer-container::before,
             .footer-content,
             .heart-icon,
-            .footer-heart:hover .heart-icon {
+            .footer-heart:hover .heart-icon,
+            .footer-heart:focus-within .heart-icon {
                 animation: none;
             }
             .footer-content {
