@@ -340,35 +340,55 @@ body {
         box-shadow 0.3s ease;
 }
 
-.hover-lift:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px var(--shadow-a015);
-}
-
 .hover-glow {
     transition:
         transform 0.3s ease,
-        opacity 0.3s ease;
-}
-
-.hover-glow:hover {
-    box-shadow: 0 0 30px var(--brand-a05);
+        opacity 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .hover-scale {
     transition: transform 0.3s ease;
 }
 
-.hover-scale:hover {
-    transform: scale(1.05);
-}
-
 .hover-rotate {
     transition: transform 0.3s ease;
 }
 
-.hover-rotate:hover {
+.hover-lift:focus-visible {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px var(--shadow-a015);
+}
+
+.hover-glow:focus-visible {
+    box-shadow: 0 0 30px var(--brand-a05);
+}
+
+.hover-scale:focus-visible {
+    transform: scale(1.05);
+}
+
+.hover-rotate:focus-visible {
     transform: rotate(5deg) scale(1.1);
+}
+
+@media (hover: hover) {
+    .hover-lift:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px var(--shadow-a015);
+    }
+
+    .hover-glow:hover {
+        box-shadow: 0 0 30px var(--brand-a05);
+    }
+
+    .hover-scale:hover {
+        transform: scale(1.05);
+    }
+
+    .hover-rotate:hover {
+        transform: rotate(5deg) scale(1.1);
+    }
 }
 
 /* ===== ANIMATED BORDERS ===== */
