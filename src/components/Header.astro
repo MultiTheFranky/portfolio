@@ -99,16 +99,19 @@ const isCurrent = (href: string) => normalizePath(href) === currentPath;
         transition: transform 0.3s ease;
     }
 
-    .nav-link:hover::before {
+    .nav-link:hover::before,
+    .nav-link:focus-visible::before {
         transform: translateX(0);
     }
 
-    .nav-link:hover {
-        color: var(--brand-strong) !important;
+    .nav-link:hover,
+    .nav-link:focus-visible {
+        color: var(--brand-strong);
     }
 
-    :global(.dark) .nav-link:hover {
-        color: var(--brand-strong-dark) !important;
+    :global(.dark) .nav-link:hover,
+    :global(.dark) .nav-link:focus-visible {
+        color: var(--brand-strong-dark);
     }
 
     /* Floating animation for nav items */

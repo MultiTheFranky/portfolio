@@ -455,3 +455,40 @@ test.describe("Header nav touch target", () => {
         }
     });
 });
+
+test.describe("Header nav keyboard focus", () => {
+    test("desktop nav link shows underline and colour on keyboard focus", async ({
+        page,
+        browserName
+    }) => {
+        // WebKit only tabs to links when "Press Tab to highlight each item" is on
+        test.skip(browserName === "webkit", "WebKit skips links on Tab");
+        await page.setViewportSize({ width: 1280, height: 800 });
+        await page.goto("/");
+        const link = page.getByRole("link", { name: "Skills" });
+        const underline = () =>
+            link.evaluate((el) => getComputedStyle(el, "::before").transform);
+        // Unfocused: underline is translated out of view (translateX(-100%))
+        await expect.poll(underline).not.toBe("none");
+        const before = await underline();
+        const colorBefore = await link.evaluate(
+            (el) => getComputedStyle(el).color
+        );
+        await expect(async () => {
+            await page.evaluate(() => {
+                (document.activeElement as HTMLElement | null)?.blur();
+            });
+            for (let i = 0; i < 15; i++) {
+                await page.keyboard.press("Tab");
+                if (await link.evaluate((el) => el === document.activeElement))
+                    return;
+            }
+            throw new Error("Skills link never received keyboard focus");
+        }).toPass({ timeout: 10000 });
+        await expect(link).toBeFocused();
+        await expect.poll(underline).not.toBe(before);
+        await expect
+            .poll(() => link.evaluate((el) => getComputedStyle(el).color))
+            .not.toBe(colorBefore);
+    });
+});
