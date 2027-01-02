@@ -491,4 +491,16 @@ test.describe("Header nav keyboard focus", () => {
             .poll(() => link.evaluate((el) => getComputedStyle(el).color))
             .not.toBe(colorBefore);
     });
+
+    test("skill names fit inside their cards at 320px", async ({ page }) => {
+        await page.setViewportSize({ width: 320, height: 640 });
+        await page.goto("/");
+        const names = page.locator(".skill-name");
+        await expect(names.first()).toBeVisible();
+        const overflow = await names.evaluateAll((els) =>
+            els.map((el) => el.scrollWidth - el.clientWidth)
+        );
+        expect(overflow.length).toBeGreaterThan(0);
+        for (const extra of overflow) expect(extra).toBeLessThanOrEqual(0);
+    });
 });
