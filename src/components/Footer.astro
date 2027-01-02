@@ -6,7 +6,7 @@ import { SITE } from "../data/site";
     <div class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between footer-content">
         <span class="text-sm text-gray-500 sm:text-center dark:text-gray-400 footer-item">
             © {new Date().getFullYear()}{" "}
-            <a href="/" class="footer-link hover:underline">
+            <a href="/" class="footer-link underline underline-offset-2 hover:underline">
                 {SITE.author}
             </a>
             . All Rights Reserved.
@@ -21,7 +21,7 @@ import { SITE } from "../data/site";
                 href="https://github.com/MultiTheFranky/portfolio"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="footer-link inline-flex min-h-11 items-center hover:underline"
+                class="footer-link inline-flex min-h-11 items-center underline underline-offset-2 hover:underline"
                 aria-label="View source on GitHub (opens in a new tab)"
             >
                 View source on GitHub
@@ -42,7 +42,7 @@ import { SITE } from "../data/site";
             <li class="footer-item">
                 <a
                     href={`mailto:${SITE.email}`}
-                    class="footer-link inline-flex min-h-11 items-center hover:underline"
+                    class="footer-link inline-flex min-h-11 items-center underline underline-offset-2 hover:underline"
                 >
                     Contact
                 </a>
