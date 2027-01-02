@@ -503,4 +503,16 @@ test.describe("Header nav keyboard focus", () => {
         expect(overflow.length).toBeGreaterThan(0);
         for (const extra of overflow) expect(extra).toBeLessThanOrEqual(0);
     });
+
+    test("skill names fit inside their cards at 375px", async ({ page }) => {
+        await page.setViewportSize({ width: 375, height: 667 });
+        await page.goto("/");
+        const names = page.locator(".skill-name");
+        await expect(names.first()).toBeVisible();
+        const overflow = await names.evaluateAll((els) =>
+            els.map((el) => el.scrollWidth - el.clientWidth)
+        );
+        expect(overflow.length).toBeGreaterThan(0);
+        for (const extra of overflow) expect(extra).toBeLessThanOrEqual(0);
+    });
 });
